@@ -1,6 +1,6 @@
 * [Home](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki)
+* [Parallel Architecture](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Parallel-Architecture)
 * Development Support
-     * [Parallel Architecture](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Parallel-Architecture)
      * [Temporal Entities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Temporal-Entities)
      * [Base Repository Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes)
           *  [Writeable Temporal Repo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#Writeable-Temporal-Repo)
