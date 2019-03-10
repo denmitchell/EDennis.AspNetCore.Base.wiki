@@ -6,5 +6,6 @@ The EDennis.AspNetCore.Base library was designed to make it easier to build and 
 
 As indicated in the README, the EDennis.AspNetCore.Base library uses the repository pattern and typed client pattern to provide abstractions over Entity Framework and HttpClient communications.  These abstractions represent a _parallel architecture_, of sorts.  For more information on the parallel architecture, the base repository classes, and the base API client class, see the Parallel Architecture page.
 
-One of the most valuable features of the EDennis.AspNetCore.Base library is its support for _temporal entities_.  ... more to come.  
+One of the most valuable features of the EDennis.AspNetCore.Base library is its support for _Temporal Entities_.  Temporal Entities is an Entity-Framework-oriented analog to [SQL Server Temporal Tables](https://docs.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables?view=sql-server-2017).  In a nutshell, Temporal Entities allow the developer to keep an audit trail of update and delete operations and to perform time-travel (as-of) queries on data -- all through Entity Framework.  Temporal Entities have some advantages over SQL Server Temporal Tables, including the ability to configure rules for when update and delete operations result in a history record.  For more information on Temporal Entities, see the Temporal Entities page.   
 
+... TO BE CONTINUED
