@@ -1,0 +1,23 @@
+* [Home](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki)
+* Development Support
+     * [Parallel Architecture](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Parallel-Architecture)
+     * [Temporal Entities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Temporal-Entities)
+     * [Base Repository Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes)
+          *  [Writeable Temporal Repo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#Writeable-Temporal-Repo)
+          *  [Writeable Repo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#Writeable-Repo)
+          *  [Readonly Temporal Repo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#Readonly-Temporal-Repo)
+          *  [Readonly Repo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#Readonly-Repo)
+     * [ApiClient Class](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ApiClient-Class)
+     * [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Security-Utilities)
+     * [IServiceCollection Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/IServiceCollection-Extension-Methods)
+     * [HttpClient Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/HttpClient-Extension-Methods)
+* Testing Support
+     * [API Launcher](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/API-Launcher)
+     * [Database Management Interceptors](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Database-Management-Interceptors)
+     * [Xunit Base Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes)
+          * [Writeable Temporal Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Writeable-Temporal-Tests)
+          * [Writeable Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Writeable-Tests)
+          * [Readonly Temporal Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Readonly-Temporal-Tests)
+          * [Readonly Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Writeable-Tests)
+     * [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Security-Utilities)
+
