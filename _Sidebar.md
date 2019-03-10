@@ -20,4 +20,7 @@
           * [Readonly Temporal Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Readonly-Temporal-Tests)
           * [Readonly Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Writeable-Tests)
      * [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Security-Utilities)
-
+* Related Projects
+     * [EDennis.NetCoreTestingUtilities](https://github.com/denmitchell/EDennis.NetCoreTestingUtilities)
+     * [EDennis.MigrationsExtensions](https://github.com/denmitchell/EDennis.MigrationsExtensions)
+     * [EDennis.DataScaffolder](https://github.com/denmitchell/EDennis.DataScaffolder)
