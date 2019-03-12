@@ -15,7 +15,7 @@ Application period tables have records whose valid time periods are controlled b
 ## Bitemporal Tables
 Oracle and IBM have support for bitemporal tables -- tables whose records have both system periods and application periods.  Indeed, Oracle has support for _multi_-temporal tables, where any number of periods (addressing a variety of business issues) can be added to records.
 
-# Temporal entities
+# Temporal Entities
 Temporal entities were designed to provide an application-controlled alternative to system period tables with limited support for _as of_ queries.  More specifically, temporal entities address the following business needs:
 * The ability to control _when_ historical records are created to prevent bloat in history records when individual records are progressively built/saved. 
 * The ability to perform _as of_ queries in a natural way using Linq and Entity Framework operations.
