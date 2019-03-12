@@ -17,7 +17,23 @@ Oracle and IBM have support for bitemporal tables -- tables whose records have b
 
 # Temporal Entities
 Temporal entities were designed to provide an application-controlled alternative to system period tables with limited support for _as of_ queries.  More specifically, temporal entities address the following business needs:
-* The ability to control _when_ historical records are created to prevent bloat in history records when individual records are progressively built/saved. 
+* The ability to control _when_ history records are created in order to prevent bloat in history records when individual records are progressively built/saved. 
 * The ability to perform _as of_ queries in a natural way using Linq and Entity Framework operations.
 
+## General Setup
+Temporal entities are configured with DbContext classes and Temporal Repo classes
+### DbContext Configuration
+To support temporal entities, the developer creates two or three DbContext classes:
+1. _Current Records DbContext_, which provides all of the configurations for current-record tables, including primary keys, table/schema mappings, foreign key mappings, and (optionally) support for test records.
+2. _History Records DbContext_, which provides all of the configurations for history-record tables, including (expanded) primary keys, table/schema mappings, and (optionally) support for test records.
+3. _(Optional) Base DbContext_, which provides configurations common to current-record tables and history-record tables (e.g., maximum size of string/varchar fields).
+_Importantly: history tables should not define foreign key constraints.  If your history model includes navigation properties, foreign key constraints may be generated automatically by conventions.  To prevent these foreign key constraints from being generated in history tables, your history-records context can include a call to the IgnoreNavigationProperties() extension method provided by this library._
+### Temporal Repo Configuration
+EDennis.AspNetCore.Base includes two base repository classes with support for temporal operations, WriteableTemporalRepo and ReadonlyTemporalRepo.  Both repository classes provide the following temporal queries:
+* QueryAsOf(DateTime asOf, ... ), which allows one to specify that a query should be evaluated for a specific point in time.  This query method also provides support for paging and ordering.
+* QueryAsOf(DateTime from, DateTime to, ... ), which allows one to specify that a query should be evaluated for a date range, returning all records (current and history) that were valid during the time frame indicated.  This query method also provides support for paging and ordering.
+* GetByIdAsOf(DateTime asOf, params object[] key), which returns the record (current or historical), which was valid for the date/time indicated.
+* GetByIdHistory(params object[] key), which returns both current and historical records for the date/time indicated.
+
+## Controlling When History Records Are Created
 (more to come...)
