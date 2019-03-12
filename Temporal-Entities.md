@@ -32,6 +32,7 @@ _Importantly: history tables should not define foreign key constraints.  If your
 EDennis.AspNetCore.Base includes two base repository classes with support for temporal operations, WriteableTemporalRepo and ReadonlyTemporalRepo.  Both repository classes provide the following temporal queries:
 * QueryAsOf(DateTime asOf, ... ), which allows one to specify that a query should be evaluated for a specific point in time.  This query method also provides support for paging and ordering.
 * QueryAsOf(DateTime from, DateTime to, ... ), which allows one to specify that a query should be evaluated for a date range, returning all records (current and history) that were valid during the time frame indicated.  This query method also provides support for paging and ordering.
+
 The WriteableTemporalRepo class provides these additional methods (which need a primary key):
 * GetByIdAsOf(DateTime asOf, params object[] key), which returns the record (current or historical), which was valid for the date/time indicated.
 * GetByIdHistory(params object[] key), which returns both current and historical records for the date/time indicated.
