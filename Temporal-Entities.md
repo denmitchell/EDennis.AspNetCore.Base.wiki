@@ -1,5 +1,3 @@
-(under construction)
-
 EDennis.AspNetCore.Base introduces support for "temporal entities."  In this context, _temporal entities_ refer to entities for whom historical records are created and retrieved through entity framework operations.  Temporal entities do not meet the SQL2011 standard for temporal databases and they do not provide performance benefits over built-in temporal features of enterprise RDBMS's; however, they do offer some advantages over the pure RDBMS handling of historical records. 
 
 # Background
@@ -20,6 +18,8 @@ Temporal entities were designed to provide an application-controlled alternative
 * The ability to control _when_ history records are created in order to prevent bloat in history records when individual records are progressively built/saved. 
 * The ability to perform _as of_ queries in a natural way using Linq and Entity Framework operations.
 
+![Temporal Entities Image](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/TemporalEntities.png)
+
 ## General Setup
 Temporal entities are configured with DbContext classes and Temporal Repo classes
 ### DbContext Configuration
@@ -32,8 +32,24 @@ _Importantly: history tables should not define foreign key constraints.  If your
 EDennis.AspNetCore.Base includes two base repository classes with support for temporal operations, WriteableTemporalRepo and ReadonlyTemporalRepo.  Both repository classes provide the following temporal queries:
 * QueryAsOf(DateTime asOf, ... ), which allows one to specify that a query should be evaluated for a specific point in time.  This query method also provides support for paging and ordering.
 * QueryAsOf(DateTime from, DateTime to, ... ), which allows one to specify that a query should be evaluated for a date range, returning all records (current and history) that were valid during the time frame indicated.  This query method also provides support for paging and ordering.
+The WriteableTemporalRepo class provides these additional methods (which need a primary key):
 * GetByIdAsOf(DateTime asOf, params object[] key), which returns the record (current or historical), which was valid for the date/time indicated.
 * GetByIdHistory(params object[] key), which returns both current and historical records for the date/time indicated.
 
 ## Controlling When History Records Are Created
-(more to come...)
+The WriteableTemporalRepo class includes two virtual methods, WriteUpdate and WriteDelete, that allow one to configure the rules that determine when a history record is created during update and delete operations, respectively.  By default, history records are always created during update and delete operations; however, one can override the default quite easily.  Below are examples of overriding the WriteUpdate and WriteDelete methods to only write history records when either the SysUser changes or at least eight hours have elapsed since the last operation for the record (insert or update).
+
+```C#
+public virtual bool WriteUpdate(TEntity next, TEntity current)
+            => (DateTime.Now > current.SysStart.AddHours(8)
+                || SysUser != current.SysUser);
+
+public virtual bool WriteDelete(TEntity current)
+            => (DateTime.Now > current.SysStart.AddHours(8)
+                || SysUser != current.SysUser);
+```
+A useful approach is to identify one or more default/common values for your organization and create one or more base repositories that extend WriteableTemporalRepo and override the above methods.
+
+## Limitations
+Temporal entities were not designed to provide optimal performance in creating or querying history records.  In contrast, the temporal databases that enterprise RDBMS's generate and maintain are optimized for performance.  If optimal performance is of prime concern, then consider using RDBMS temporal databases, instead.  EDennis.MigrationsExtensions does provide tools for generating SQL Server temporal tables during Entity Framework migrations.
+
