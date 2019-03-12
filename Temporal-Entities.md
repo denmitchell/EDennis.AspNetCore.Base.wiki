@@ -16,7 +16,7 @@ Oracle and IBM have support for bitemporal tables -- tables whose records have b
 # Temporal Entities
 Temporal entities were designed to provide an application-controlled alternative to system period tables with limited support for _as of_ queries.  More specifically, temporal entities address the following business needs:
 * The ability to control _when_ history records are created in order to prevent bloat in history records when individual records are progressively built/saved. 
-* The ability to perform _as of_ queries in a natural way using Linq and Entity Framework operations.
+* The ability to perform _as of_ queries in a (relatively) natural way using Linq and Entity Framework operations.
 
 ![Temporal Entities Image](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/TemporalEntities.png)
 
@@ -53,4 +53,6 @@ A useful approach is to identify one or more default/common values for your orga
 
 ## Limitations
 Temporal entities were not designed to provide optimal performance in creating or querying history records.  In contrast, the temporal databases that enterprise RDBMS's generate and maintain are optimized for performance.  If optimal performance is of prime concern, then consider using RDBMS temporal databases, instead.  EDennis.MigrationsExtensions does provide tools for generating SQL Server temporal tables during Entity Framework migrations.
+
+Temporal entities do not provide IQueryable extension methods.  Such temporal extension methods could lead to more natural expression construction and possibly more optimal query execution.  That said, producing extension methods with the current implementation of temporal entities (which uses two context classes and parallel, but distinct IQueryables) would be quite challenging.
 
