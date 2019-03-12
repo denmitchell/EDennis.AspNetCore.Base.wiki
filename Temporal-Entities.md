@@ -37,7 +37,7 @@ The WriteableTemporalRepo class provides these additional methods (which need a 
 * GetByIdHistory(params object[] key), which returns both current and historical records for the date/time indicated.
 
 ## Controlling When History Records Are Created
-The WriteableTemporalRepo class includes two virtual methods, WriteUpdate and WriteDelete, that allow one to configure the rules that determine when a history record is created during update and delete operations, respectively.  By default, history records are always created during update and delete operations; however, one can override the default quite easily.  Below are examples of overriding the WriteUpdate and WriteDelete methods to only write history records when either the SysUser changes or at least eight hours have elapsed since the last operation for the record (insert or update).
+The WriteableTemporalRepo class includes two virtual methods, WriteUpdate and WriteDelete, that allow one to configure the rules that determine when a history record is created during update and delete operations, respectively.  By default, history records are always created during update and delete operations; however, one can override the default quite easily.  Below are examples of overriding the WriteUpdate and WriteDelete methods to write history records only when either the SysUser changes or at least eight hours have elapsed since the last operation for the record (insert or update).
 
 ```C#
 public virtual bool WriteUpdate(TEntity next, TEntity current)
