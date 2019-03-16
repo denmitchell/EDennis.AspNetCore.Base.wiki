@@ -7,11 +7,11 @@
           *  [WriteableTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#WriteableTemporalRepo)
           *  [ReadonlyRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#ReadonlyRepo)
           *  [ReadonlyTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#ReadonlyTemporalRepo)
-     * [ScopeProperties](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ScopeProperties)
      * [ApiClient Class](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ApiClient-Class)
      * [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Security-Utilities)
      * [IServiceCollection Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/IServiceCollection-Extension-Methods)
      * [HttpClient Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/HttpClient-Extension-Methods)
+     * [ScopeProperties](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ScopeProperties)
 * Testing Support
      * [API Launcher](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/API-Launcher)
      * [Database Management Interceptors](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Database-Management-Interceptors)
