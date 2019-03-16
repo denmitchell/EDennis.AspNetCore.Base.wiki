@@ -17,6 +17,7 @@ WriteableRepo has two type parameters:
 The WriteableRepo constructor accepts two arguments:
 * TContext -- any subclass of Entity Framework Core's DbContext
 * ScopeProperties -- a class designed to communicate the user name and other data (e.g., headers) from one or more MVC filters to the repo.  This class should be dependency injected with a scoped lifetime.
+
 ```C#
 public WriteableRepo(TContext context, ScopeProperties scopeProperties)
 ```
@@ -37,3 +38,31 @@ WriteableRepo provides basic CRUD methods, which automatically save data to the 
 | `public virtual void Delete(params object[] keyValues)` | Delete the record with the provided primary key |
 | `public virtual async Task DeleteAsync(params object[] keyValues)` | Asynchronous version of Delete |
  
+# WriteableTemporalRepo
+WriteableTemporalRepo extends WriteableRepo and provides some additional methods related to temporal operations.
+
+## Type Parameters
+WriteableTemporalRepo has three type parameters:
+| Type Parameter | Constraints |
+| --- | --- |
+| `TEntity` | TEntity is a class with a default constructor and implements IEFCoreTemporalModel |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
+| `THistoryContext` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext |
+
+## Constructor
+The WriteableTemporalRepo constructor accepts three arguments:
+* TContext -- any subclass of Entity Framework Core's DbContext.  This is the current-records context.
+* TContext -- any subclass of Entity Framework Core's DbContext.  This is the history-records context.
+* ScopeProperties -- a class designed to communicate the user name and other data (e.g., headers) from one or more MVC filters to the repo.  This class should be dependency injected with a scoped lifetime.
+
+```C#
+public WriteableTemporalRepo(TContext context, ScopeProperties scopeProperties)
+```
+
+## Methods
+WriteableTemporalRepo provides all of the CRUD methods from WriteableRepo, as well as some temporal-related methods.
+
+| Method | Description |
+| --- | --- |
+| `public virtual bool WriteUpdate(TEntity next, TEntity current)` | Allows configuration of _when_ records are written to the history table during updates.  The default is always. |
+| `public virtual bool WriteDelete(TEntity current)` | Allows configuration of _when_ records are written to the history table during deletes.  The default is always. |
