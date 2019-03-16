@@ -6,6 +6,13 @@ EDennis.AspNetCore.Base provides four base repository classes, which cross write
 # WriteableRepo
 WriteableRepo provides methods for reading from and writing to current-record tables.
 
+## Type Parameters
+WriteableRepo has two type parameters:
+| Type Parameter | Constraints |
+| --- | --- |
+| `TEntity` | TEntity is a class with a default constructor and implements IHasSysUser |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
+
 ## Constructor
 The WriteableRepo constructor accepts two arguments:
 * TContext -- any subclass of Entity Framework Core's DbContext
@@ -23,6 +30,10 @@ WriteableRepo provides basic CRUD methods, which automatically save data to the 
 | `public virtual async Task<TEntity> GetByIdAsync(params object[] keyValues)` | Asynchronous version of GetById |
 | `public virtual bool Exists(params object[] keyValues)` | Determine if a record with the provided key exists |
 | `public virtual async Task<bool> ExistsAsync(params object[] keyValues)` | Asynchronous version of Exists |
-
-
-_(to be continued...)_
+| `public virtual TEntity Create(TEntity entity)` | Inserts a new TEntity record into the database |
+| `public virtual async Task<TEntity> CreateAsync(TEntity entity)` | Asynchronous version of Create |
+| `public virtual TEntity Update(TEntity entity, params object[] keyValues)` | Replaces the TEntity record with data from the provided object |
+| `public virtual async Task<TEntity> UpdateAsync(TEntity entity, params object[] keyValues)` | Asynchronous version of Update |
+| `public virtual void Delete(params object[] keyValues)` | Delete the record with the provided primary key |
+| `public virtual async Task DeleteAsync(params object[] keyValues)` | Asynchronous version of Delete |
+ 
