@@ -3,10 +3,10 @@
 * Development Support
      * [Temporal Entities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Temporal-Entities)
      * [Base Repository Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes)
-          *  [WriteableTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#WriteableTemporalRepo)
           *  [WriteableRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#WriteableRepo)
-          *  [ReadonlyTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#ReadonlyTemporalRepo)
+          *  [WriteableTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#WriteableTemporalRepo)
           *  [ReadonlyRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#ReadonlyRepo)
+          *  [ReadonlyTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#ReadonlyTemporalRepo)
      * [ApiClient Class](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ApiClient-Class)
      * [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Security-Utilities)
      * [IServiceCollection Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/IServiceCollection-Extension-Methods)
