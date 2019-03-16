@@ -66,3 +66,19 @@ WriteableTemporalRepo provides all of the CRUD methods from WriteableRepo, as we
 | --- | --- |
 | `public virtual bool WriteUpdate(TEntity next, TEntity current)` | Allows configuration of _when_ records are written to the history table during updates.  The default is always. |
 | `public virtual bool WriteDelete(TEntity current)` | Allows configuration of _when_ records are written to the history table during deletes.  The default is always. |
+| ` public List<TEntity> QueryAsOf(DateTime asOf, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records as of a particular date/time.  NOTE: See below for a description of Order Selectors |
+
+_(to be continued)_
+
+
+## Order Selectors
+The temporal queries provided above allow developers to include "order selectors," which is an alternative way of representing order-by expressions in Linq.  With order selectors, you use the lambda parameter name to indicate direction (d, desc, or descending = descending; a, asc, or ascending = ascending).  For example to order by Name ascending and SysStart descending, the lamdba expression could look like the following:
+
+```C#
+asc => asc.Name, desc => desc.SysStart
+//or
+a => a.Name, d => d.SysStart
+//or
+ascending => ascending.Name, descending => descending.SysStart
+``` 
+_(to be continued)_
