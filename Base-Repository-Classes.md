@@ -105,6 +105,17 @@ a => a.Name, d => d.SysStart
 ascending => ascending.Name, descending => descending.SysStart
 ```
 
+## DbContext Configuration
+
+The WriteableTemporalRepo class requires separate, dedicated DbContext classes for both current records and history records.  In general, the developer will find it convenient to create a third DbContext class as an abstract base class.  The three DbContext classes include 
+1. An abstract base DbContext class holding configurations common to both the current-records context and the history-records context (e.g., property configurations and DbSet or DbQuery declarations)
+2. A DbContext class for current records that extends the abstract base class, configures the table/view mappings and primary key mappings, and includes any optional support for testing (e.g., `HasData` and `HasValueGenerator`)
+3. A DbContext class for history records that extends the abstract base class, configures the table/view mappings and primary key mappings, and includes any optional support for testing (e.g., `HasData` ).  _Note: If the underlying model for the class has navigation properties, by convention these navigation properties would generate foreign keys.  To prevent foreign keys in the history context, the developer can include a call to `modelBuilder.IgnoreNavigationProperties()`._
+
+_Although the developer is free to choose a different primary key for the history tables, it is recommended to extend the primary key of the corresponding current-records table by adding the SysStart property to the key.  Also, while the developer is free to choose a totally separate database for the history context, he/she may find it convenient to target a separate schema (e.g., 'dbo_history') in the same database._
+
+For example configurations, see the EDennis.Samples.Hr.InternalApi2 project.
+
 # ReadonlyRepo
 ReadonlyRepo provides methods for reading from relational databases.
 
@@ -192,3 +203,14 @@ ReadonlyTemporalRepo inherits all of the methods from ReadonlyRepo, as well as t
 | `public List<TEntity> QueryAsOf(DateTime asOf, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records within the provided date/time range.  NOTE: See above for a description of Order Selectors |
 
 Note that ReadonlyTemporalRepo does not provide GetByIdAsOf or GetByIdHistory because the underlying implementation uses an DbQuery, which does not expose a primary key.
+
+## DbContext Configuration
+
+The ReadonlyTemporalRepo class requires separate, dedicated DbContext classes for both current records and history records.  In general, the developer will find it convenient to create a third DbContext class as an abstract base class.  The three DbContext classes include 
+1. An abstract base DbContext class holding configurations common to both the current-records context and the history-records context (e.g., property configurations and DbQuery declarations)
+2. A DbContext class for current records that extends the abstract base class, configures the table/view mappings and primary key mappings.
+3. A DbContext class for history records that extends the abstract base class, configures the table/view mappings and primary key mappings.  _Note: If the underlying model for the class has navigation properties, by convention these navigation properties would generate foreign keys.  To prevent foreign keys in the history context, the developer can include a call to `modelBuilder.IgnoreNavigationProperties()`._
+
+_Although the developer is free to choose a different primary key for the history tables, it is recommended to extend the primary key of the corresponding current-records table by adding the SysStart property to the key.  Also, while the developer is free to choose a totally separate database for the history context, he/she may find it convenient to target a separate schema (e.g., 'dbo_history') in the same database._
+
+For example configurations, see the EDennis.Samples.Hr.InternalApi2 project.
