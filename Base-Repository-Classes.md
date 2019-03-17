@@ -89,8 +89,8 @@ WriteableTemporalRepo provides all of the CRUD methods from WriteableRepo, as we
 | --- | --- |
 | `public virtual bool WriteUpdate(TEntity next, TEntity current)` | Allows configuration of _when_ records are written to the history table during updates.  The default is always. |
 | `public virtual bool WriteDelete(TEntity current)` | Allows configuration of _when_ records are written to the history table during deletes.  The default is always. |
-| `public List<TEntity> QueryAsOf(DateTime from, DateTime to, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records as of a particular date/time.  NOTE: See below for a description of Order Selectors |
-| `public List<TEntity> QueryAsOf(DateTime asOf, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records within the provided date/time range.  NOTE: See below for a description of Order Selectors |
+| `public List<TEntity> QueryAsOf(DateTime asOf, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records as of a particular date/time.  NOTE: See below for a description of Order Selectors |
+| `public List<TEntity> QueryAsOf(DateTime from, DateTime to, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records within the provided date/time range.  NOTE: See below for a description of Order Selectors |
 | `TEntity GetByIdAsOf(DateTime asOf, params object[] key)` | Retrieves a specific record by primary key as of the provided date/time. |
 | `List<TEntity> GetByIdHistory(params object[] key)` | Retrieves the current value and entire history of a specific record by primary key. |
 
@@ -199,8 +199,8 @@ ReadonlyTemporalRepo inherits all of the methods from ReadonlyRepo, as well as t
 
 | Method | Description |
 | --- | --- |
-| `public List<TEntity> QueryAsOf(DateTime from, DateTime to, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records as of a particular date/time.  NOTE: See below for a description of Order Selectors |
-| `public List<TEntity> QueryAsOf(DateTime asOf, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records within the provided date/time range.  NOTE: See above for a description of Order Selectors |
+| `public List<TEntity> QueryAsOf(DateTime asOf, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records as of a particular date/time.  NOTE: See below for a description of Order Selectors |
+| `public List<TEntity> QueryAsOf(DateTime from, DateTime to, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records within the provided date/time range.  NOTE: See above for a description of Order Selectors |
 
 Note that ReadonlyTemporalRepo does not provide GetByIdAsOf or GetByIdHistory because the underlying implementation uses an DbQuery, which does not expose a primary key.
 
