@@ -7,8 +7,8 @@ The base class, MigrationsExtensionsDbContextDesignTimeFactory, makes two assump
 When these assumptions hold, you can create a trivial subclass of MigrationsExtensionsDbContextDesignTimeFactory as such:
 
 ```C#
-    public class YourDbContextClassDesignTimeFactory :
-        MigrationsExtensionsDbContextDesignTimeFactory<YourDbContextClass> { }
+public class YourDbContextClassDesignTimeFactory :
+    MigrationsExtensionsDbContextDesignTimeFactory<YourDbContextClass> { }
 ```
 
 For convenience, you may wish to include the above class in the file that contains your DbContext class.
