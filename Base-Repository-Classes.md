@@ -3,6 +3,8 @@ EDennis.AspNetCore.Base provides four base repository classes, which cross write
 
 ![4 Repo Types Image](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/FourRepoTypes.png)
 
+Importantly, while the two writeable repo classes can be used with any supported database, including relational and in-memory databases, the two readonly repo classes can be used with relational databases only.
+
 # WriteableRepo
 WriteableRepo provides methods for reading from and writing to current-record tables.
 
@@ -81,5 +83,47 @@ a => a.Name, d => d.SysStart
 //or
 ascending => ascending.Name, descending => descending.SysStart
 ```
+
+# ReadonlyRepo
+ReadonlyRepo provides methods for reading from relational databases.
+
+## Type Parameters
+ReadonlyRepo has two type parameters:
+| Type Parameter | Constraints |
+| --- | --- |
+| `TEntity` | TEntity is a class with a default constructor |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
+
+## Constructor
+The ReadonlyRepo constructor accepts one argument:
+* TContext -- any subclass of Entity Framework Core's DbContext
+
+```C#
+public ReadonlyRepo(TContext context)
+```
+
+## Properties
+ReadonlyRepo exposes two public properties.
+
+| Property | Description |
+| --- | --- |
+| `public TContext Context { get; set; }` | Provides direct access to the DbContext |
+| `public IQueryable<TEntity> Query { get => Context.Query<TEntity>(); }` | Provides direct access to the DbQuery |
+
+By exposing the Query property, the library gives developers full freedom to compose IQueryable expressions with Linq.  Of course, this means that the ReadonlyRepo class is a very thin abstraction over Entity Framework.
+
+## Methods
+ReadonlyRepo provides four read methods that apply to any relational database and two read methods that work with SQL Server only.
+
+| Method | Description |
+| --- | --- |
+| `public virtual List<TEntity> GetFromSql(string sql)` | Retrieves a set of records using SQL |
+| `public virtual async Task<List<TEntity>> GetFromSqlAsync(string sql)` | Asynchronous version of GetFromSql |
+| `public virtual T GetScalarFromSql<T>(string sql)` | Retrieves a scalar value using SQL |
+| `public virtual async Task<T> GetScalarFromSqlAsync<T>(string sql)` | Asynchronous version of GetScalarFromoSql |
+| `public virtual string GetFromJsonSql(string fromJsonSql)` | Retrieves a JSON string using the provided FROM JSON SQL Server SELECT statement†|
+| `public virtual async Task<string> GetFromJsonSqlAsync(string fromJsonSql)` | Asynchronous version of GetFromJsonSql† |
+
+† The base class implementation works with SQL Server only.  The developer is free to replace the implementation with something that works with another relational database (e.g., using Oracle json_array or json_object functions).
  
 _(to be continued)_
