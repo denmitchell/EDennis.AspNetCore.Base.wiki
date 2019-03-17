@@ -24,6 +24,14 @@ The WriteableRepo constructor accepts two arguments:
 public WriteableRepo(TContext context, ScopeProperties scopeProperties)
 ```
 
+## Properties
+WriteableRepo exposes two public properties.
+
+| Property | Description |
+| --- | --- |
+| `public TContext Context { get; set; }` | Provides direct access to the DbContext |
+| `public ScopeProperties ScopeProperties { get; set; }` | An object holding data injected into the repo |
+
 ## Methods
 WriteableRepo provides basic CRUD methods, which automatically save data to the database when needed.
 
@@ -54,12 +62,19 @@ WriteableTemporalRepo has three type parameters:
 ## Constructor
 The WriteableTemporalRepo constructor accepts three arguments:
 * TContext -- any subclass of Entity Framework Core's DbContext.  This is the current-records context.
-* TContext -- any subclass of Entity Framework Core's DbContext.  This is the history-records context.
+* THistoryContext -- any subclass of Entity Framework Core's DbContext.  This is the history-records context.
 * ScopeProperties -- a class designed to communicate the user name and other data (e.g., headers) from one or more MVC filters to the repo.  This class should be dependency injected with a scoped lifetime.
 
 ```C#
-public WriteableTemporalRepo(TContext context, ScopeProperties scopeProperties)
+public WriteableTemporalRepo(TContext context, THistoryContext historyContext, ScopeProperties scopeProperties)
 ```
+
+## Properties
+WriteableTemporalRepo exposes the two public properties inherited from WriteableRepo, as well as a temporal-only property.
+
+| Property | Description |
+| --- | --- |
+| `public THistoryContext HistoryContext { get; set; }` | Provides direct access to the DbContext for the history records |
 
 ## Methods
 WriteableTemporalRepo provides all of the CRUD methods from WriteableRepo, as well as some temporal-related methods.
@@ -120,10 +135,45 @@ ReadonlyRepo provides four read methods that apply to any relational database an
 | `public virtual List<TEntity> GetFromSql(string sql)` | Retrieves a set of records using SQL |
 | `public virtual async Task<List<TEntity>> GetFromSqlAsync(string sql)` | Asynchronous version of GetFromSql |
 | `public virtual T GetScalarFromSql<T>(string sql)` | Retrieves a scalar value using SQL |
-| `public virtual async Task<T> GetScalarFromSqlAsync<T>(string sql)` | Asynchronous version of GetScalarFromoSql |
+| `public virtual async Task<T> GetScalarFromSqlAsync<T>(string sql)` | Asynchronous version of GetScalarFromSql |
 | `public virtual string GetFromJsonSql(string fromJsonSql)` | Retrieves a JSON string using the provided FROM JSON SQL Server SELECT statement†|
 | `public virtual async Task<string> GetFromJsonSqlAsync(string fromJsonSql)` | Asynchronous version of GetFromJsonSql† |
 
-† The base class implementation works with SQL Server only.  The developer is free to replace the implementation with something that works with another relational database (e.g., using Oracle json_array or json_object functions).
+† The implementation of these methods work with SQL Server only.  The developer is free to replace the implementation with something that works with another relational database (e.g., using Oracle json_array or json_object functions).
  
-_(to be continued)_
+# ReadonlyTemporalRepo
+ReadonlyTemporalRepo extends ReadonlyRepo and provides some additional methods related to temporal operations.
+
+## Type Parameters
+ReadonlyTemporalRepo shares the same three type parameters with WriteableTemporalRepo:
+| Type Parameter | Constraints |
+| --- | --- |
+| `TEntity` | TEntity is a class with a default constructor and implements IEFCoreTemporalModel |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
+| `THistoryContext` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext |
+
+## Constructor
+The ReadonlyTemporalRepo constructor accepts three arguments:
+* TContext -- any subclass of Entity Framework Core's DbContext.  This is the current-records context.
+* THistoryContext -- any subclass of Entity Framework Core's DbContext.  This is the history-records context.
+
+```C#
+public ReadonlyTemporalRepo(TContext context, THistoryContext historyContext)
+```
+
+## Properties
+WriteableTemporalRepo exposes the two public properties inherited from WriteableRepo, as well as a temporal-only property.
+
+| Property | Description |
+| --- | --- |
+| `public THistoryContext HistoryContext { get; set; }` | Provides direct access to the DbContext for the history records |
+
+## Methods
+ReadonlyTemporalRepo inherits all of the methods from ReadonlyRepo, as well as two temporal-related methods.
+
+| Method | Description |
+| --- | --- |
+| `public List<TEntity> QueryAsOf(DateTime from, DateTime to, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records as of a particular date/time.  NOTE: See below for a description of Order Selectors |
+| `public List<TEntity> QueryAsOf(DateTime asOf, Expression<Func<TEntity, bool>> predicate, int pageNumber = 1, int pageSize = 10000, params Expression<Func<TEntity, dynamic>>[] orderSelectors)` | Executes a query, retrieving current and/or history records within the provided date/time range.  NOTE: See above for a description of Order Selectors |
+
+Note that ReadonlyTemporalRepo does not provide GetByIdAsOf or GetByIdHistory because the underlying implementation uses an DbQuery, which does not expose a primary key.
