@@ -10,6 +10,7 @@ WriteableRepo provides methods for reading from and writing to current-record ta
 
 ## Type Parameters
 WriteableRepo has two type parameters:
+
 | Type Parameter | Constraints |
 | --- | --- |
 | `TEntity` | TEntity is a class with a default constructor and implements IHasSysUser |
@@ -57,6 +58,7 @@ WriteableTemporalRepo extends WriteableRepo and provides some additional methods
 
 ## Type Parameters
 WriteableTemporalRepo has three type parameters:
+
 | Type Parameter | Constraints |
 | --- | --- |
 | `TEntity` | TEntity is a class with a default constructor and implements IEFCoreTemporalModel |
@@ -108,6 +110,7 @@ ReadonlyRepo provides methods for reading from relational databases.
 
 ## Type Parameters
 ReadonlyRepo has two type parameters:
+
 | Type Parameter | Constraints |
 | --- | --- |
 | `TEntity` | TEntity is a class with a default constructor |
@@ -157,6 +160,7 @@ ReadonlyTemporalRepo extends ReadonlyRepo and provides some additional methods r
 
 ## Type Parameters
 ReadonlyTemporalRepo shares the same three type parameters with WriteableTemporalRepo:
+
 | Type Parameter | Constraints |
 | --- | --- |
 | `TEntity` | TEntity is a class with a default constructor and implements IEFCoreTemporalModel |
