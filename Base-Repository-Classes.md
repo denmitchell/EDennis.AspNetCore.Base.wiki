@@ -112,7 +112,7 @@ The WriteableTemporalRepo class requires separate, dedicated DbContext classes f
 2. A DbContext class for current records that extends the abstract base class, configures the table/view mappings and primary key mappings, and includes any optional support for testing (e.g., `HasData` and `HasValueGenerator`)
 3. A DbContext class for history records that extends the abstract base class, configures the table/view mappings and primary key mappings, and includes any optional support for testing (e.g., `HasData` ).  _Note: If the underlying model for the class has navigation properties, by convention these navigation properties would generate foreign keys.  To prevent foreign keys in the history context, the developer can include a call to `modelBuilder.IgnoreNavigationProperties()`._
 
-_Although the developer is free to choose a different primary key for the history tables, it is recommended to extend the primary key of the corresponding current-records table by adding the SysStart property to the key.  Also, while the developer is free to choose a totally separate database for the history context, he/she may find it convenient to target a separate schema (e.g., 'dbo_history') in the same database._
+Although the developer is free to choose a different primary key for the history tables, it is recommended to extend the primary key of the corresponding current-records table by adding the SysStart property to the key.  Also, while the developer is free to choose a totally separate database for the history context, he/she may find it convenient to target a separate schema (e.g., 'dbo_history') in the same database.
 
 For example configurations, see the EDennis.Samples.Hr.InternalApi2 project.
 
@@ -211,6 +211,6 @@ The ReadonlyTemporalRepo class requires separate, dedicated DbContext classes fo
 2. A DbContext class for current records that extends the abstract base class, configures the table/view mappings and primary key mappings.
 3. A DbContext class for history records that extends the abstract base class, configures the table/view mappings and primary key mappings.  _Note: If the underlying model for the class has navigation properties, by convention these navigation properties would generate foreign keys.  To prevent foreign keys in the history context, the developer can include a call to `modelBuilder.IgnoreNavigationProperties()`._
 
-_Although the developer is free to choose a different primary key for the history tables, it is recommended to extend the primary key of the corresponding current-records table by adding the SysStart property to the key.  Also, while the developer is free to choose a totally separate database for the history context, he/she may find it convenient to target a separate schema (e.g., 'dbo_history') in the same database._
+Although the developer is free to choose a different primary key for the history tables, it is recommended to extend the primary key of the corresponding current-records table by adding the SysStart property to the key.  Also, while the developer is free to choose a totally separate database for the history context, he/she may find it convenient to target a separate schema (e.g., 'dbo_history') in the same database.
 
 For example configurations, see the EDennis.Samples.Hr.InternalApi2 project.
