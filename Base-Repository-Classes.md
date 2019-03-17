@@ -47,6 +47,10 @@ WriteableRepo provides basic CRUD methods, which automatically save data to the 
 | `public virtual async Task<TEntity> UpdateAsync(TEntity entity, params object[] keyValues)` | Asynchronous version of Update |
 | `public virtual void Delete(params object[] keyValues)` | Delete the record with the provided primary key |
 | `public virtual async Task DeleteAsync(params object[] keyValues)` | Asynchronous version of Delete |
+
+## DbContext Configuration
+
+Aside from some statements supporting unit/integration testing, WriteableRepo does not have any special requirements for the DbContext.  The EDennis.AspNetCore.Base library does provide an abstract implementation of `IDesignTimeDbContextFactory<TContext>` that allows one to have a single constructor accepting `DbContextOptions<YourDbContextClass>` as a parameter (see [MigrationsExtensionsDbContextDesignTimeFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MigrationsExtensionsDbContextDesignTimeFactory-Class).  The library also provides a [MaxPlusOneValueGenerator](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MaxPlusOneValueGenerator) to make it easier to use in-memory databases for testing models backed by sequences or identity specifications.
  
 # WriteableTemporalRepo
 WriteableTemporalRepo extends WriteableRepo and provides some additional methods related to temporal operations.
@@ -141,6 +145,11 @@ ReadonlyRepo provides four read methods that apply to any relational database an
 
 † The implementation of these methods work with SQL Server only.  The developer is free to replace the implementation with something that works with another relational database (e.g., using Oracle json_array or json_object functions).
  
+## DbContext Configuration
+
+ReadonlyRepo assumes that its associated DbContext class will define a DbQuery for the model class associated with the repo.  Generally speaking, the developer will define separate model classes for the view and the underlying table and also create mappings to the view (via `modelBuilder.Query<...>.ToView(...)`) and underlying table (via `modelBuilder.Entity<...>.ToTable(...)`).  The model class and mappings for the table are used to create the table in LocalDb for testing purposes.  As mentioned above, the EDennis.AspNetCore.Base library provides an abstract implementation of `IDesignTimeDbContextFactory<TContext>` that allows one to have a single constructor accepting `DbContextOptions<YourDbContextClass>` as a parameter (see [MigrationsExtensionsDbContextDesignTimeFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MigrationsExtensionsDbContextDesignTimeFactory-Class). 
+
+
 # ReadonlyTemporalRepo
 ReadonlyTemporalRepo extends ReadonlyRepo and provides some additional methods related to temporal operations.
 
