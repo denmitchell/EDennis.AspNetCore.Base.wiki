@@ -12,6 +12,7 @@
      * [IServiceCollection Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/IServiceCollection-Extension-Methods)
      * [HttpClient Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/HttpClient-Extension-Methods)
      * [ScopeProperties](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ScopeProperties)
+     * [MigrationsExtensionsDbContextDesignTimeFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MigrationsExtensionsDbContextDesignTimeFactory-Class)
 * Testing Support
      * [API Launcher](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/API-Launcher)
      * [Database Management Interceptors](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Database-Management-Interceptors)
