@@ -148,6 +148,7 @@ ReadonlyRepo provides four read methods that apply to any relational database an
 ## DbContext Configuration
 
 ReadonlyRepo assumes that its associated DbContext class will define a DbQuery for the model class associated with the repo.  Generally speaking, the developer will define separate model classes for the view and the underlying table and also create mappings to the view (via `modelBuilder.Query<...>.ToView(...)`) and underlying table (via `modelBuilder.Entity<...>.ToTable(...)`).  The model class and mappings for the table are used to create the table in LocalDb for testing purposes.  
+
 As mentioned above, the EDennis.AspNetCore.Base library provides an abstract implementation of `IDesignTimeDbContextFactory<TContext>` that allows one to have a single constructor accepting `DbContextOptions<YourDbContextClass>` as a parameter (see [MigrationsExtensionsDbContextDesignTimeFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MigrationsExtensionsDbContextDesignTimeFactory). 
 
 
