@@ -7,6 +7,25 @@ With ASP.NET, the developer has freedom to choose how authorization policies are
 
 ![Default Policies Image](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/DefaultPolicies.png)
 
+# Generating the Default Authorization Policies
 
-# Automatic [Authorize]
-When configuring security for MVC controllers and actions, often the developer will need to add an `[Authorize]` attribute with a policy name argument.  Although the policy names can be anything the developer chooses, 
+The library provides an AddDefaultAuthorizationPolicyConvention class that uses Microsoft.AspNetCore.Mvc.ApplicationModels to build all of the default policies.  To add this convention, include the following code in Startup.ConfigureServices:
+
+```C#
+services.AddMvc(options => {
+    options.Conventions.Add(new AddDefaultAuthorizationPolicyConvention(
+           HostingEnvironment, Configuration));
+});
+```
+
+Behind the scenes, EDennis.AspNetCore.Base creates "Scope" claims for all of the generated default policies.  Importantly, these scope claims must be attached to clients or users in an OAuth provider (e.g., IdentityServer) in order for the default security policies to work. 
+
+# Automatic [Authorize('SomePolicy')]
+
+In addition to building the default policies, you need to attach these policies to Authorize attributes for specific controllers and actions.  Of course, this can be done manually, by adding `[Authorize('SomePolicy'}]`; however, EDennis.AspNetCore.Base provides an IServiceCollection extension method for generating all of the appropriate Authorize attributes behind the scenes.  This method is `AddClientAuthenticationAndAuthorizationWithDefaultPolicies`, and it can be invoked from within Startup.ConfigureServices as such:
+
+```C#
+services.AddClientAuthenticationAndAuthorizationWithDefaultPolicies();
+```
+
+Please note that the above extension method has been designed to work with Identity Server 4.  In order for Identity Server 4 to work properly, it must be configured.  Also, there may be additional required setup work in the Startup class (e.g. calling `app.UseAuthentication()` in Startup.Configure).
