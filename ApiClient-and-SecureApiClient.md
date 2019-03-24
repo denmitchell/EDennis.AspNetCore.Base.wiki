@@ -51,7 +51,7 @@ _[TBD]_
 SecureApiClient extends ApiClient by automatically handling security with an Identity Server.  Behind the scenes, SecureApiClient uses a SecureTokenCache to hold instances of unexpired access tokens, which are used to access secured APIs.  SecureApiClient requires more constructor parameters and minor additional configuration, but it is otherwise equivalent in setup to ApiClient.
 
 ## Constructor
-The SecureApiClient constructor accepts fix arguments:
+The SecureApiClient constructor accepts six arguments:
 * HttpClient -- the System.Net.Http.HttpClient instance generated (behind the scenes) by the HttpClientFactory
 * IConfiguration -- the Microsoft.Extensions.Configuration.IConfiguration singleton instance holding all app configuration data.
 * ScopeProperties -- the EDennis.AspNetCore.Base.ScopeProperties scoped instance holding data for the given request.  
