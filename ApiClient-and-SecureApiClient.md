@@ -40,11 +40,50 @@ Importantly, while HTTP request abstraction is desirable, the developer should t
 ## Configuration
 
 ### IConfiguration
-_[TBD]_
+
+All APIs are configured in an "Apis" section, where the key is the name of the ApiClient class.  The SolutionName, ProjectName, and BaseAddress (with value = null) should be included.
+
+```json
+{
+  "Apis": {
+    "InternalApi1": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "EDennis.Samples.Hr.InternalApi1",
+      "BaseAddress": null
+    },
+    "InternalApi2": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "EDennis.Samples.Hr.InternalApi2",
+      "BaseAddress": null
+    }
+  }
+}
+```
 
 ### Startup.ConfigureServices
-_[TBD]_
 
+The ConfigureServices method should setup dependency injection for each of the 
+ApiClients.  It should also explicitly exclude setup of controllers from 
+referenced projects. 
+
+```C#
+   // note: for testing scenarios, include setup code for ApiLauncher
+   // at the top of the ConfigureServices section.
+
+   // Ensure that controllers of referenced projects are not exposed directly to the 
+   // parent application; otherwise, you will need to setup dependency injection
+   // for all of the referenced controllers' dependencies.
+   // (NOTE: the example below uses aliases ("A," and "B") in the 
+   //  using statements for the referenced project's namespace.)
+   services.AddMvc()
+       .SetCompatibilityVersion(CompatibilityVersion.Version_2_1)
+       .ExcludeReferencedProjectControllers<A.Startup>()
+       .ExcludeReferencedProjectControllers<B.Startup>();
+
+  // Use helper extension method for adding one or more ApiClients.  
+  // This helper method also sets up dependency injection for ScopeProperties.
+  services.AddApiClients<InternalApi1,InternalApi2>();
+```
 
 # SecureApiClient
 
@@ -69,10 +108,67 @@ public SecureApiClient(HttpClient httpClient, IConfiguration config,
 ## Configuration
 
 ### IConfiguration
-_[TBD]_
+
+As with ApiClient, all APIs are configured in an "Apis" section, where the key is the name of the ApiClient class.  For SecureApiClient, one of the configured APIs must be an Identity Server.  The configuration for the Identity Server must include a property named "IdentityServerSecret," which represents the password for the client.  All other configured APIs must have a property named "Scopes," which holds a string array of all scopes for the API resource that are requested by the client.
+
+```json
+{
+  "Apis": {
+    "InternalApi1": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "EDennis.Samples.Hr.InternalApi1",
+      "BaseAddress": null,
+      "Scopes": [
+        "EDennis.Samples.Hr.InternalApi1.Employee.CreateEmployee",
+        "EDennis.Samples.Hr.InternalApi1.Employee.GetEmployee",
+        "EDennis.Samples.Hr.InternalApi1.Employee.GetEmployees"
+      ]
+    },
+    "InternalApi2": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "EDennis.Samples.Hr.InternalApi2",
+      "BaseAddress": null,
+      "Scopes": [
+        "EDennis.Samples.Hr.InternalApi2"
+      ]
+    },
+    "IdentityServer": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "IdentityServer",
+      "BaseAddress": null,
+      "IdentityServerSecret":  "secret"
+    }
+  }
+}
+```
 
 ### Startup.ConfigureServices
-_[TBD]_
+
+The ConfigureServices method should setup dependency injection for each of the 
+ApiClients and SecureApiClients.  It should also explicitly exclude setup of
+controllers from referenced projects. 
+
+```C#
+   // note: for testing scenarios, include setup code for ApiLauncher
+   // at the top of the ConfigureServices section.
+
+   // Ensure that controllers of referenced projects are not exposed directly to the 
+   // parent application; otherwise, you will need to setup dependency injection
+   // for all of the referenced controllers' dependencies.
+   // (NOTE: the example below uses aliases ("I," "A," and "B") in the 
+   //  using statements for the referenced project's namespace.)
+   services.AddMvc()
+       .SetCompatibilityVersion(CompatibilityVersion.Version_2_1)
+       .ExcludeReferencedProjectControllers<I.Startup>()
+       .ExcludeReferencedProjectControllers<A.Startup>()
+       .ExcludeReferencedProjectControllers<B.Startup>();
+
+  // Use helper extension method for adding one or more ApiClients and/or
+  // SecureApiClients.  This helper method also sets up dependency
+  // injection for ScopeProperties and SecureTokenCache.
+  services.AddApiClients<IdentityServer,InternalApi1,InternalApi2>();
+```
+
 
 
 
