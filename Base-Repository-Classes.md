@@ -49,8 +49,26 @@ WriteableRepo provides basic CRUD methods, which automatically save data to the 
 | `public virtual void Delete(params object[] keyValues)` | Delete the record with the provided primary key |
 | `public virtual async Task DeleteAsync(params object[] keyValues)` | Asynchronous version of Delete |
 
-## DbContext Configuration
+## Configuration
 
+### Startup.ConfigureServices
+
+The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+
+### IConfiguration
+
+When using the AddDbContext*s* (plural) IServiceCollection extension method, the developer must ensure that the app's Configuration contains a ConnectionStrings section where each DbContext class and its connection string is represented as a key/value pair.
+
+Sample appsettings.Development.json:
+
+```json
+  "ConnectionStrings": {
+    "HrContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;",
+  },
+```
+
+### Other Configuration
+ 
 Aside from some statements supporting unit/integration testing, WriteableRepo does not have any special requirements for the DbContext.  The EDennis.AspNetCore.Base library does provide an abstract implementation of `IDesignTimeDbContextFactory<TContext>` that allows one to have a single constructor accepting `DbContextOptions<YourDbContextClass>` as a parameter (see [MigrationsExtensionsDbContextDesignTimeFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MigrationsExtensionsDbContextDesignTimeFactory).  The library also provides a [MaxPlusOneValueGenerator](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MaxPlusOneValueGenerator) to make it easier to use in-memory databases for testing models backed by sequences or identity specifications.
  
 # WriteableTemporalRepo
@@ -105,7 +123,26 @@ a => a.Name, d => d.SysStart
 ascending => ascending.Name, descending => descending.SysStart
 ```
 
-## DbContext Configuration
+## Configuration
+
+### Startup.ConfigureServices
+
+The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+
+### IConfiguration
+
+When using the AddDbContext*s* (plural) IServiceCollection extension method, the developer must ensure that the app's Configuration contains a ConnectionStrings section where each DbContext class and its connection string is represented as a key/value pair.  _Even if two DbContext classes share the same connection string, each DbContext class must be represented a a separate entry in the ConnectionStrings section._
+
+Sample appsettings.Development.json:
+
+```json
+  "ConnectionStrings": {
+    "HrContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;",
+    "HrHistoryContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;",
+  },
+```
+
+### Other Configuration
 
 The WriteableTemporalRepo class requires separate, dedicated DbContext classes for both current records and history records.  In general, the developer will find it convenient to create a third DbContext class as an abstract base class.  The three DbContext classes include 
 1. An abstract base DbContext class holding configurations common to both the current-records context and the history-records context (e.g., property configurations and DbSet or DbQuery declarations)
@@ -159,7 +196,23 @@ ReadonlyRepo provides four read methods that apply to any relational database an
 
 † The implementation of these methods work with SQL Server only.  The developer is free to replace the implementation with something that works with another relational database (e.g., using Oracle json_array or json_object functions).
  
-## DbContext Configuration
+### Startup.ConfigureServices
+
+The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+
+### IConfiguration
+
+When using the AddDbContext*s* (plural) IServiceCollection extension method, the developer must ensure that the app's Configuration contains a ConnectionStrings section where each DbContext class and its connection string is represented as a key/value pair.  _Even if two DbContext classes share the same connection string, each DbContext class must be represented a a separate entry in the ConnectionStrings section._
+
+Sample appsettings.Development.json:
+
+```json
+  "ConnectionStrings": {
+    "HrContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;",
+  },
+```
+
+### Other Configuration
 
 ReadonlyRepo assumes that its associated DbContext class will define a DbQuery for the model class associated with the repo.  Generally speaking, the developer will define separate model classes for the view and the underlying table and also create mappings to the view (via `modelBuilder.Query<...>.ToView(...)`) and underlying table (via `modelBuilder.Entity<...>.ToTable(...)`).  The model class and mappings for the table are used to create the table in LocalDb for testing purposes.  
 
@@ -204,7 +257,24 @@ ReadonlyTemporalRepo inherits all of the methods from ReadonlyRepo, as well as t
 
 Note that ReadonlyTemporalRepo does not provide GetByIdAsOf or GetByIdHistory because the underlying implementation uses an DbQuery, which does not expose a primary key.
 
-## DbContext Configuration
+### Startup.ConfigureServices
+
+The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+
+### IConfiguration
+
+When using the AddDbContext*s* (plural) IServiceCollection extension method, the developer must ensure that the app's Configuration contains a ConnectionStrings section where each DbContext class and its connection string is represented as a key/value pair.  _Even if two DbContext classes share the same connection string, each DbContext class must be represented a a separate entry in the ConnectionStrings section._
+
+Sample appsettings.Development.json:
+
+```json
+  "ConnectionStrings": {
+    "HrContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;",
+    "HrHistoryContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;",
+  },
+```
+
+### Other Configuration
 
 The ReadonlyTemporalRepo class requires separate, dedicated DbContext classes for both current records and history records.  In general, the developer will find it convenient to create a third DbContext class as an abstract base class.  The three DbContext classes include 
 1. An abstract base DbContext class holding configurations common to both the current-records context and the history-records context (e.g., property configurations and DbQuery declarations)
