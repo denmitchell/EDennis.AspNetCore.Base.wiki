@@ -7,7 +7,7 @@
           *  [WriteableTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#WriteableTemporalRepo)
           *  [ReadonlyRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#ReadonlyRepo)
           *  [ReadonlyTemporalRepo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Base-Repository-Classes#ReadonlyTemporalRepo)
-     * [ApiClient Class](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ApiClient-Class)
+     * [ApiClient and SecureApiClient](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/ApiClient-And-SecureApiClient)
      * [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Security-Utilities)
      * [IServiceCollection Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/IServiceCollection-Extension-Methods)
      * [HttpClient Extension Methods](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/HttpClient-Extension-Methods)
