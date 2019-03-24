@@ -53,7 +53,12 @@ WriteableRepo provides basic CRUD methods, which automatically save data to the 
 
 ### Startup.ConfigureServices
 
-The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+The EDennis.AspNetCore.Base library provides an IServiceCollection extension method called *AddDbContexts* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  This extension method requires that the developer pass IConfiguration and IHostingEnvironment as parameters.  This extension method also sets up dependency injection to TestDbContextCache when the environment is development.   The EDennis.AspNetCore.Base library provides an *AddRepos* method that allows the developer to configure 1-5 repos per statement.  This extension method also sets up dependency injection for ScopeProperties.
+
+```C#
+    services.AddDbContexts<HrContext,HrHistoryContext>(Configuration, HostingEnvironment);
+    services.AddRepos<EmployeeRepo,PositionRepo,EmployeePositionRepo>();
+```
 
 ### IConfiguration
 
@@ -127,7 +132,12 @@ ascending => ascending.Name, descending => descending.SysStart
 
 ### Startup.ConfigureServices
 
-The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+The EDennis.AspNetCore.Base library provides an IServiceCollection extension method called *AddDbContexts* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  This extension method requires that the developer pass IConfiguration and IHostingEnvironment as parameters.  This extension method also sets up dependency injection to TestDbContextCache when the environment is development.   The EDennis.AspNetCore.Base library provides an *AddRepos* method that allows the developer to configure 1-5 repos per statement.  This extension method also sets up dependency injection for ScopeProperties.
+
+```C#
+    services.AddDbContexts<HrContext,HrHistoryContext>(Configuration, HostingEnvironment);
+    services.AddRepos<EmployeeRepo,PositionRepo,EmployeePositionRepo>();
+```
 
 ### IConfiguration
 
@@ -198,7 +208,12 @@ ReadonlyRepo provides four read methods that apply to any relational database an
  
 ### Startup.ConfigureServices
 
-The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+The EDennis.AspNetCore.Base library provides an IServiceCollection extension method called *AddDbContexts* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  This extension method requires that the developer pass IConfiguration and IHostingEnvironment as parameters.  This extension method also sets up dependency injection to TestDbContextCache when the environment is development.   The EDennis.AspNetCore.Base library provides an *AddRepos* method that allows the developer to configure 1-5 repos per statement.  This extension method also sets up dependency injection for ScopeProperties.
+
+```C#
+    services.AddDbContexts<HrContext,HrHistoryContext>(Configuration, HostingEnvironment);
+    services.AddRepos<EmployeeRepo,PositionRepo,EmployeePositionRepo>();
+```
 
 ### IConfiguration
 
@@ -259,11 +274,16 @@ Note that ReadonlyTemporalRepo does not provide GetByIdAsOf or GetByIdHistory be
 
 ### Startup.ConfigureServices
 
-The EDennis.AspNetCore.Base class provides an IServiceCollection extension method called AddDbContext*s* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  When using this extension method, the developer must ensure that the app's configuration (e.g., through appsettings files) has a properly configured ConnectionStrings section (see below).
+The EDennis.AspNetCore.Base library provides an IServiceCollection extension method called *AddDbContexts* (plural), which enables the developer to configure 1-5 DbContext subclasses per statement.  This extension method requires that the developer pass IConfiguration and IHostingEnvironment as parameters.  This extension method also sets up dependency injection to TestDbContextCache when the environment is development.   The EDennis.AspNetCore.Base library provides an *AddRepos* method that allows the developer to configure 1-5 repos per statement.  This extension method also sets up dependency injection for ScopeProperties.
 
 ### IConfiguration
 
 When using the AddDbContext*s* (plural) IServiceCollection extension method, the developer must ensure that the app's Configuration contains a ConnectionStrings section where each DbContext class and its connection string is represented as a key/value pair.  _Even if two DbContext classes share the same connection string, each DbContext class must be represented a a separate entry in the ConnectionStrings section._
+
+```C#
+    services.AddDbContexts<HrContext,HrHistoryContext>(Configuration, HostingEnvironment);
+    services.AddRepos<EmployeeRepo,PositionRepo,EmployeePositionRepo>();
+```
 
 Sample appsettings.Development.json:
 
