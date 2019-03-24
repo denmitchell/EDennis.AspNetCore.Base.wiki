@@ -41,7 +41,9 @@ Importantly, while HTTP request abstraction is desirable, the developer should t
 
 ### IConfiguration
 
-All APIs are configured in an "Apis" section, where the key is the name of the ApiClient class.  The SolutionName, ProjectName, and BaseAddress (with value = null) should be included.
+All APIs are configured in an "Apis" section, where the key is the name of the ApiClient class.  The SolutionName, ProjectName, and BaseAddress should be included.  When using ApiLauncher during development/testing, the value of BaseAddress must be `null` because ApiLauncher will dynamically assign its address.
+
+Example appsettings.Development.json:
 
 ```json
 {
