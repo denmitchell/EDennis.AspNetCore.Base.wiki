@@ -30,7 +30,7 @@ HttpClientResult has one type parameter:
 
 What follows are descriptions and sample code for each of the extension methods.  Below each example is the equivalent code required to produce the desired response-body/status-code return object.
 
-## Get
+## Get and GetAsync
 
 This library provides a generic Get method, which bundles up the response body and status code into an HttpClientResult.
 
@@ -53,7 +53,7 @@ public HttpClientResult<IEnumerable<Color>> GetAll_Microsoft() {
 }
 ```
 
-## Post
+## Post and PostAsync
 
 This library provides a generic Post method, which bundles up the response body and status code into an HttpClientResult.  Importantly, this response type gives the endpoints the option of returning a status code, a response body, or a response body and status code.
 
@@ -77,7 +77,7 @@ public HttpClientResult<Color> Post_Microsoft(Color color) {
 }
 ```
 
-## Put
+## Put and PutAsync
 
 This library provides a generic Put method, which bundles up the response body and status code into an HttpClientResult.  Again, this response type gives the endpoints the option of returning a status code, a response body, or a response body and status code.
 
@@ -102,7 +102,7 @@ public HttpClientResult<Color> Put_Microsoft(Color color, string name) {
 }
 ```
 
-## Delete
+## Delete and DeleteAsync
 
 This library provides a generic Delete method, which returns a simple StatusCodeResult.  (For this particular method, the type parameter is only used to differentiate the method from the Microsoft method with the same signature.)
 
@@ -124,8 +124,39 @@ public StatusCodeResult Delete_Microsoft(string name) {
 ```
 
 ## Forward
+
 Sometimes, a developer needs to forward a parent HTTP request to a child API.  For example, the developer may be using an application development framework that generates views that are designed to communicate directly with controllers that are designed to work directly with Linq, Entity Framework, or some other object-relational mapping software.  Unfortunately, if the developer wants to insert a microservices layer between the user interface and controllers, then the developer may have some significant coding work to stitch everything together.
 
-The current library provides a typed Forward method that takes the parent HttpRequest as a parameter; copies the request method, request body, query parameters, and relevant headers (and cookies) to a HttpRequestMessage; sends the HttpRequestMessage to some designated endpoint, and returns an HttpClientResult object.
+The current library provides a typed Forward method that takes the parent HttpRequest as a parameter; copies the request method, request body, query parameters, and relevant headers (and cookies) to a HttpRequestMessage; sends the HttpRequestMessage to some designated endpoint, and returns an HttpClientResult object.  Note that there is no asynchronous version of this method because the method relies upon access to the parent HttpRequest, which could exceed its lifetime before an asynchronous method had executed.
 
-(to be continued)
+### Example
+
+```C#
+public HttpClientResult<Color> Get_Forward(HttpRequest request) {
+    return HttpClient.Forward<Color>(request, CONTROLLER_PATH);
+}
+
+```
+
+### Equivalent Example Using Microsoft Methods
+
+(There is no easy way to implement request forwarding with the Microsoft methods or extension methods.  To see how the library implements Forward, look at the following methods from the [HttpClientExtensions](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/EDennis.AspNetCore.Base/Web/Extensions/HttpClientExtensions.cs) class:
+
+* `private static HttpClientResult<T> ForwardRequest<T>(this HttpClient client, HttpRequestMessage msg, string relativeUrlFromBase)`
+* `private static HttpRequestMessage ToHttpRequestMessage(this HttpRequest httpRequest, HttpClient client)`
+* `private static HttpRequestMessage ToHttpRequestMessage<T>(this HttpRequest httpRequest, HttpClient client, T body)`
+* `private static HttpRequestMessage CopyMethod(this HttpRequestMessage msg, HttpRequest req)`
+* `private static HttpRequestMessage CopyHeaders(this HttpRequestMessage msg, HttpRequest req, HttpClient client)`
+* `private static HttpRequestMessage CopyQueryString(this HttpRequestMessage msg, HttpRequest req)`
+* `private static HttpRequestMessage CopyCookies(this HttpRequestMessage msg, HttpRequest req)`
+* `private static HttpRequestMessage CopyContent(this HttpRequestMessage msg, HttpRequest req)`
+
+## Other Extension Methods
+
+This library includes a few miscellaneous extension methods for HttpClient:
+
+| Method | Description |
+| --- | --- |
+| SendReset and SendResetAsync | Cleans up the TestDbContextCache after execution of tests |
+| Ping and PingAsync | Checks to see if the HttpClient's target server is available (using only TCP) |
+
