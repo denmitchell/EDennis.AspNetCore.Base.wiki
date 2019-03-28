@@ -8,6 +8,6 @@ This class is a generic implementation of Microsoft.EntityFrameworkCore.Design.I
 
 ### Example 
 ```C#
-    public class AgencyInvestigatorCheckContextDesignTimeFactory :
-        MigrationsExtensionsDbContextDesignTimeFactory<AgencyInvestigatorCheckContext> { }
+public class AgencyInvestigatorCheckContextDesignTimeFactory :
+    MigrationsExtensionsDbContextDesignTimeFactory<AgencyInvestigatorCheckContext> { }
 ```
