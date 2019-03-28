@@ -140,7 +140,7 @@ public HttpClientResult<Color> Get_Forward(HttpRequest request) {
 
 ### Equivalent Example Using Microsoft Methods
 
-(There is no easy way to implement request forwarding with the Microsoft methods or extension methods.  To see how the library implements Forward, look at the following methods from the [HttpClientExtensions](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/EDennis.AspNetCore.Base/Web/Extensions/HttpClientExtensions.cs) class:
+There is no easy way to implement request forwarding with the Microsoft methods or extension methods.  To see how the library implements Forward, look at the following methods from the [HttpClientExtensions](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/EDennis.AspNetCore.Base/Web/Extensions/HttpClientExtensions.cs) class:
 
 * `private static HttpClientResult<T> ForwardRequest<T>(this HttpClient client, HttpRequestMessage msg, string relativeUrlFromBase)`
 * `private static HttpRequestMessage ToHttpRequestMessage(this HttpRequest httpRequest, HttpClient client)`
