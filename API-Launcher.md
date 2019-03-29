@@ -8,4 +8,15 @@ ASP.NET is a great platform for building microservices and API-driven architectu
 
 ApiLauncher is a feature of the EDennis.AspNetCore.Base library.  ApiLauncher allows the developer to setup automatic launching of child APIs when a parent application is launched.  ApiLauncher automatically assigns random, available ports to all child APIs.  ApiLauncher recognizes when more than one parent application needs the same child API (e.g., Identity Server) and only launches this shared API just once.  ApiLauncher launches all of the child APIs in such as way that the developer can debug from parent applications into child APIs.  When spot-testing applications (not through a test runner), a single console window controls all of the applications, including parent and child APIs (and grandchild APIs ... etc.). 
 
+## Internals
+
+Behind the scenes, ApiLauncher uses WebHostBuilder to configure and build a Kestrel server instance for each child API.  This server instance is launched asynchronously on the main application's ThreadPool.  Importantly, the IWebHost instance must call both WaitForShutdownAsync() and RunAsync() (in that order) to properly launch and allow the main execution thread to continue.
+
+ApiLauncher launches child APIs that have been configured appropriately in the parent application's appsettings.Development.json.  For more information on proper configuration, see the configuration section below.
+
+Except where the port number has been assigned in the configuration file, each child API is assigned a random available port number. The coordination of port numbers is accomplished by passing a singleton containing project-to-port mappings from the parent application to the child APIs.  This singleton (of type ProjectPorts), and its associated IServiceCollection extension method, AddLauncher, uses a combination of BlockingCollection, ConcurrentDictionary, and EventWaitHandle to ensure that project port assignments are handled in a thread-safe manner.  _Importantly, when a port has been assigned to a child API, the child API's BaseAddress is updated in configuration._
+
+ApiLauncher is a generic class because it requires the developer to associate a given instance of ApiLauncher with a specific child API's Startup class.  The Startup class is as the entry point for the WebHostBuilder.
+
+Because ApiLauncher launches APIs asynchronously, the parent application could continue execution without waiting for the child APIs to be launched.  To partially address this issue, the library includes an AwaitApis() method, which waits for the BaseAddress to be updated for all child APIs.
 (to be continued)
