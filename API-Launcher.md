@@ -36,4 +36,55 @@ If the Pingable property is included, it must be set to false.  If the BaseAddre
 
 ### Example
 
-(to be continued)
+```json
+{
+  "Apis": {
+    "InternalApi1": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "EDennis.Samples.Hr.InternalApi1",
+      "BaseAddress": null,
+      "Scopes": [
+        "EDennis.Samples.Hr.InternalApi1.Employee.CreateEmployee",
+        "EDennis.Samples.Hr.InternalApi1.Employee.GetEmployee",
+        "EDennis.Samples.Hr.InternalApi1.Employee.GetEmployees"
+      ]
+    },
+    "InternalApi2": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "EDennis.Samples.Hr.InternalApi2",
+      "BaseAddress": null,
+      "Scopes": [
+        "EDennis.Samples.Hr.InternalApi2"
+      ]
+    },
+    "IdentityServer": {
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "ProjectName": "IdentityServer",
+      "BaseAddress": null,
+      "IdentityServerSecret":  "secret"
+    }
+  }
+}
+```
+
+### Startup.ConfigureServices
+
+EDennis.AspNetCore.Base provides a fluent extension method named AddLauncher to IServiceCollection.  This method is used to configures a generic ApiLauncher for each child API defined in appsettings.Development.json.  After the developer makes one or more consecutive calls to AddLauncher, the developer must end the fluent construction with a call to AwaitApis.  The code below provides an example where three child APIs are launched and awaited.  Note that the namespace for each Startup class has been aliased in the using statement to create more compact code.
+
+### Example
+
+```C#
+// this code should appear at the top of the ConfigureServices method
+if (HostingEnvironment.EnvironmentName == EnvironmentName.Development) {
+    services
+         // the first call to AddLauncher requires IConfiguration and ILogger arguments
+        .AddLauncher<I.Startup>(Configuration, Logger) 
+        .AddLauncher<A.Startup>()
+        .AddLauncher<B.Startup>()
+        .AwaitApis();
+}
+```
+
+When the parent application is launched as a console application, all child APIS send their outputs to the parent's console window.  Below is an example with three dependent APIs and one parent application (also an API).
+
+![ApiLauncher Console Example Image](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/ApiLauncherConsoleExample.png) 
