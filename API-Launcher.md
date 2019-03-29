@@ -18,5 +18,5 @@ Except where the port number has been assigned in the configuration file, each c
 
 ApiLauncher is a generic class because it requires the developer to associate a given instance of ApiLauncher with a specific child API's Startup class.  The Startup class is as the entry point for the WebHostBuilder.
 
-Because ApiLauncher launches APIs asynchronously, the parent application could continue execution without waiting for the child APIs to be launched.  To partially address this issue, the library includes an AwaitApis() method, which waits for the BaseAddress to be updated for all child APIs.
+Because ApiLauncher launches APIs asynchronously, the parent application could continue execution without waiting for the child APIs to be launched.  To partially address this issue, the library includes an AwaitApis() method, which waits for all child APIs to be "pingable" -- reachable with a System.Net.Sockets.TcpClient.
 (to be continued)
