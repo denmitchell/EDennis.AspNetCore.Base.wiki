@@ -19,4 +19,21 @@ Except where the port number has been assigned in the configuration file, each c
 ApiLauncher is a generic class because it requires the developer to associate a given instance of ApiLauncher with a specific child API's Startup class.  The Startup class is as the entry point for the WebHostBuilder.
 
 Because ApiLauncher launches APIs asynchronously, the parent application could continue execution without waiting for the child APIs to be launched.  To partially address this issue, the library includes an AwaitApis() method, which waits for all child APIs to be "pingable" -- reachable with a System.Net.Sockets.TcpClient.
+
+## Configuration
+
+### IConfiguration (appsettings.Development.json)
+
+ApiLauncher requires that a parent application's child APIs are configured in the parent's appsettings.Development.json and that this file is set to "Copy if newer" or "Copy always."  The configuration for all child APIs is placed in an "Apis" section, with child keys that are normally set to the name of the associated ApiClient or SecureApiClient class.  At a minimum, each API object must have a ProjectName property.  (Secure APIs must also have a Scopes property.)  Collectively, the properties must be deserializable into an [ApiConfig](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/EDennis.AspNetCore.Base/Web/Abstractions/ApiConfig.cs) object.  
+
+If the Pingable property is included, it must be set to false.  If the BaseAddress property is included, it will be handled in different ways, depending upon the provided value of BaseAddress:
+
+| Configured BaseAddress Value | How ApiLauncher Reacts |
+| --- | --- |
+| null | ApiLauncher will assign a random port to the API and launch the API at localhost:{port} |
+| some non-null value where the host is localhost | ApiLauncher will not assign a port, but will just launch the API at the provided address |
+| some non-null value where the host is *not* localhost | ApiLauncher will not launch the API |
+
+### Example
+
 (to be continued)
