@@ -30,9 +30,9 @@ If the Pingable property is included, it must be set to false.  If the BaseAddre
 
 | Configured BaseAddress Value | How ApiLauncher Reacts |
 | --- | --- |
-| null | ApiLauncher will assign a random port to the API and launch the API at localhost:{port} |
-| http://localhost:{port} | ApiLauncher will not assign a port, but will just launch the API at the provided address |
-| http://some-other-host:{port} | ApiLauncher will not launch the API |
+| `null` | ApiLauncher will assign a random port to the API and launch the API at localhost:{port} |
+| `http://localhost:{port}` | ApiLauncher will not assign a port, but will just launch the API at the provided address |
+| `http://some-other-host:{port}` | ApiLauncher will not launch the API |
 
 ### Example
 
