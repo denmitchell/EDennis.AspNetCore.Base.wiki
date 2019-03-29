@@ -85,6 +85,6 @@ if (HostingEnvironment.EnvironmentName == EnvironmentName.Development) {
 }
 ```
 
-When the parent application is launched as a console application, all child APIS send their outputs to the parent's console window.  Below is an example with three dependent APIs and one parent application (also an API).
+When the parent application is launched as a console application, only one console window appears.  When the child APIs have been configured to send their logging output to the console, this logging output will be displayed in the parent console window.
 
 ![ApiLauncher Console Example Image](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/ApiLauncherConsoleExample.png) 
