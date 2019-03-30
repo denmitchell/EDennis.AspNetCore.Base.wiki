@@ -4,9 +4,9 @@ Oftentimes a developer would like to perform integration tests without permanent
 
 An in-memory database is a non-relational Entity Framework store that allows normal querying of DbSets and DbQuerys and "persists" changes to DbSets when the SaveChanges or SaveChangesAsync method is called.  An in-memory database is generated (and populated with test data) before each test.  To setup an automated test to use an in-memory database, the developer has some options, including:
 
-1 Create a new DbContext using an in-memory provider within the test method itself (see [Testing with InMemory - EF Core](https://docs.microsoft.com/en-us/ef/core/miscellaneous/testing/in-memory#writing-tests)).  This approach is helpful if the developer wishes to test Entity-Framework-related code without going through a controller.
-2 Create a custom WebApplicationFactory that manually overrides the DbContext configurations in the target project's startup class with an in-memory configuration (see [Integration tests in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-2.2#customize-webapplicationfactory)).
-3 Within the ConfigureServices method of the Startup class, setup a _HostingEnvironment-equals-Development_ control block that configures a DbContext to use an in-memory provider.  For example,
+1. Create a new DbContext using an in-memory provider within the test method itself (see [Testing with InMemory - EF Core](https://docs.microsoft.com/en-us/ef/core/miscellaneous/testing/in-memory#writing-tests)).  This approach is helpful if the developer wishes to test Entity-Framework-related code without going through a controller.
+2. Create a custom WebApplicationFactory that manually overrides the DbContext configurations in the target project's startup class with an in-memory configuration (see [Integration tests in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-2.2#customize-webapplicationfactory)).
+3. Within the ConfigureServices method of the Startup class, setup a _HostingEnvironment-equals-Development_ control block that configures a DbContext to use an in-memory provider.  For example,
 
 ```C#
 // requires injecting IHostingEnvironment into Startup Constructor and saving as variable or property
