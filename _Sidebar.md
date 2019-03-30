@@ -15,7 +15,7 @@
      * [MigrationsExtensionsDbContextDesignTimeFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MigrationsExtensionsDbContextDesignTimeFactory-Class)
 * Testing Support
      * [API Launcher](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/API-Launcher)
-     * [Database Management Interceptors](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Database-Management-Interceptors)
+     * [Testing Strategy and Infrastructure(https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Testing-Strategy-and-Infrastructure)
      * [Xunit Base Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes)
           * [Writeable Temporal Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Writeable-Temporal-Tests)
           * [Writeable Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes#Writeable-Tests)
