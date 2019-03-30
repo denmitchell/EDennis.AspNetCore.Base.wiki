@@ -1,6 +1,6 @@
 Oftentimes a developer would like to perform integration tests without permanently changing test data.  There are many strategies that can accomplish this objective, including use of an in-memory database.
 
-## In-memory Database
+# In-memory Database
 
 An in-memory database is a non-relational Entity Framework store that allows normal querying of DbSets and DbQuerys and "persists" changes to DbSets when the SaveChanges or SaveChangesAsync method is called.  An in-memory database is generated (and populated with test data) before each test.  To setup an automated test to use an in-memory database, the developer has some options, including:
 
@@ -21,6 +21,19 @@ The third strategy presented above has three significant advantages over the oth
 
 On the other hand, there is at least one significant disadvantage to the third strategy -- namely, that because the database name is a constant value, it is possible that multiple tests running asynchronously in separate threads might not be truly independent.  With the first two strategies, the developer could use different database names for each test, thereby avoiding any possible collisions among test execution threads. 
 
-One major objective of the EDennis.AspNetCore.Base libraries was to make integration testing and spot testing simple, consistent, and thread safe, no matter how many levels of APIs are called before Entity Framework operations are involved.  The library makes use of Dictionary-based singletons for caching DbContexts in the Development environment, special HTTP request headers for telling APIs which cached context to use for a given request, and interceptors (filters) for either forwarding the special HTTP headers (when multiple levels of APIs are present) or updating the DbContext property of a repository class.
+# EDennis.AspNetCore.Base Testing Strategy and Infrastructure
 
-(under construction)
+One major objective of the EDennis.AspNetCore.Base libraries was to make integration testing and spot testing simple, consistent, and thread safe, no matter how many levels of APIs are called before Entity Framework operations are involved.  The library makes use of Dictionary-based singletons for caching DbContexts in the Development environment, special HTTP request headers for telling APIs which cached context to use for a given request, and interceptors (filters) for either forwarding the special HTTP headers (when multiple levels of APIs are present) or updating the DbContext property of a repository class.  The library also includes some Xunit testing base classes for simplifying the construction of test classes.
+
+## TestDbContextCache
+_(to be continued)_
+
+## RepoInterceptor and TemporalRepoInterceptor
+_(to be continued)_
+
+## ApiClientInterceptor
+_(to be continued)_
+
+## XUnit Base Classes 
+
+EDennis.AspNetCore.Base provides several base classes that simplify the creation of Xunit integration tests that involve an in-memory database.  These classes are described in a separate Wiki page ([Xunit Base Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Base-Classes)).
