@@ -21,12 +21,15 @@ The third strategy presented above has three significant advantages over the oth
 
 On the other hand, there is at least one significant disadvantage to the third strategy -- namely, that because the database name is a constant value, it is possible that multiple tests running asynchronously in separate threads might not be truly independent.  With the first two strategies, the developer could use different database names for each test, thereby avoiding any possible collisions among test execution threads. 
 
-# EDennis.AspNetCore.Base Testing Strategy and Infrastructure
+# Testing with EDennis.AspNetCore.Base
 
 One major objective of the EDennis.AspNetCore.Base libraries was to make integration testing and spot testing simple, consistent, and thread safe, no matter how many levels of APIs are called before Entity Framework operations are involved.  The library makes use of Dictionary-based singletons for caching DbContexts in the Development environment, special HTTP request headers for telling APIs which cached context to use for a given request, and interceptors (filters) for either forwarding the special HTTP headers (when multiple levels of APIs are present) or updating the DbContext property of a repository class.  The library also includes some Xunit testing base classes for simplifying the construction of test classes.
 
 ## TestDbContextCache
-_(to be continued)_
+
+EDennis.AspNetCore.Base uses a singleton dictionary to cache DbContext instances across multiple HTTP requests.  Originally, this strategy was used to cache open transactions on a real database (which could later be rolled back); however, the transaction management work and avoidance of database locks with real databases was overly complicated/restrictive.  The cached-DbContext provided a convenient way to store references to multiple in-memory databases, and so this caching strategy was retained.
+
+TestDbContextCache is a generic class whose type parameter is the specific DbContext subclass created by the developer.  TestDbContextCache is a dictionary with entries whose key is the name of the database (typically, an auto-generated GUID or a default value) and whose value is a reference to an instantiated DbContext object.  The cache must be instantiated as a singleton in order to maintain its data across multiple HTTP requests.
 
 ## RepoInterceptor and TemporalRepoInterceptor
 _(to be continued)_
