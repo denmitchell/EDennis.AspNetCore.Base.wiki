@@ -35,8 +35,8 @@ ReadonlyRepoTests exposes one public property, the repo itself.
 ### Example
 ```C#
 public class TodoRepoTests : ReadonlyRepoTests<TodoRepo, Todo, TodoContext> {
-        public TodoRepoTests(ITestOutputHelper output, ConfigurationFactory<TodoRepo> fixture)
-            : base(output, fixture) { }
+        public TodoRepoTests(ITestOutputHelper output, 
+                ConfigurationFactory<TodoRepo> fixture): base(output, fixture) { }
  // test methods...
 }
 ```
