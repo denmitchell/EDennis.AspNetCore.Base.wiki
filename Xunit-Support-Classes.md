@@ -13,7 +13,7 @@ ReadonlyRepoTests has three type parameters.
 
 | Type Parameter | Constraints |
 | --- | --- |
-| `TRepo` | The type of the instantiate repo, which must extend ReadonlyRepo<TEntity,TContext> |
+| `TRepo`<img width=250/> | The type of the instantiate repo, which must extend ReadonlyRepo<TEntity,TContext> |
 | `TEntity` | TEntity is a class with a default constructor |
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
 
@@ -22,7 +22,7 @@ ReadonlyRepoTests has a single constructor with two arguments.
 
 | Parameter | Description |
 | --- | --- |
-| `ITestOutputHelper output` | The Xunit helper class for piping messages to the test output console |
+| `ITestOutputHelper output`<img width=250/> | The Xunit helper class for piping messages to the test output console |
 | `ConfigurationFactory<TRepo> fixture` | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
 
 ### Properties
@@ -30,7 +30,7 @@ ReadonlyRepoTests exposes two public properties.
 
 | Property | Description |
 | --- | --- |
-| `public TRepo Repo` | Provides direct access to the Repo object |
+| `public TRepo Repo`<img width=250/> | Provides direct access to the Repo object |
 | `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
 
 ### Example
@@ -66,7 +66,7 @@ ReadonlyTemporalRepoTests has a single constructor with two arguments.
 
 | Parameter | Description |
 | --- | --- |
-| `ITestOutputHelper output` | The Xunit helper class for piping messages to the test output console |
+| `ITestOutputHelper output`<img width=200/> | The Xunit helper class for piping messages to the test output console |
 | `ConfigurationFactory<TRepo> fixture` | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
 
 ### Properties
@@ -74,7 +74,7 @@ ReadonlyTemporalRepoTests exposes two public properties.
 
 | Property | Description |
 | --- | --- |
-| `public TRepo Repo` | Provides direct access to the Repo object |
+| `public TRepo Repo`<img width=200/> | Provides direct access to the Repo object |
 | `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
 
 ### Example
@@ -109,7 +109,7 @@ WriteableRepoTests has a single constructor with two required arguments and one 
 
 | Parameter | Required? | Description |
 | --- | --- | --- |
-| `ITestOutputHelper output` | Yes | The Xunit helper class for piping messages to the test output console |
+| `ITestOutputHelper output`<img width=200/> | Yes | The Xunit helper class for piping messages to the test output console |
 | `ConfigurationFactory<TRepo> fixture` | Yes | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
 | `string userName` | No | The SysUser value to attached to the updated record (default = "tester@example.org") |
 
@@ -118,7 +118,7 @@ WriteableRepoTests exposes two public properties.
 
 | Property | Description |
 | --- | --- |
-| `public TRepo Repo` | Provides direct access to the Repo object |
+| `public TRepo Repo`<img width=200/> | Provides direct access to the Repo object |
 | `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
 
 ### Example
