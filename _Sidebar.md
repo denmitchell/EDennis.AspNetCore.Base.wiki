@@ -34,14 +34,10 @@
          * [Writeable](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#WriteableEndpointTests-Class)
          * [Writeable Temporal](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#WriteableTemporalEndpointTests-Class)
       * [Factory Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#Factory-Classes)
-         * [ConfigurationFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-
-Classes#ConfigurationFactory-Class)
-         * [ConfiguringWebApplicationFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-
-Classes#ConfiguringWebApplicationFactory-Class)
-         * [TestHttpClientFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-
-Classes#TestHttpClientFactory-Class)
-         * [ClassInfo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-
-Classes#ClassInfo-Class)
+         * [ConfigurationFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ConfigurationFactory-Class)
+         * [ConfiguringWebApplicationFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ConfiguringWebApplicationFactory-Class)
+         * [TestHttpClientFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#TestHttpClientFactory-Class)
+         * [ClassInfo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ClassInfo-Class)
     * [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Security-Utilities)
 * Related Projects
      * [EDennis.NetCoreTestingUtilities](https://github.com/denmitchell/EDennis.NetCoreTestingUtilities)
