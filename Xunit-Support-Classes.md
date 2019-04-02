@@ -35,9 +35,11 @@ ReadonlyRepoTests exposes two public properties.
 
 ### Example
 ```C#
-public class TodoRepoTests : ReadonlyRepoTests<TodoRepo, Todo, TodoContext> {
+public class TodoRepoTests : ReadonlyRepoTests<
+                   TodoRepo, Todo, TodoContext> {
         public TodoRepoTests(ITestOutputHelper output, 
-                ConfigurationFactory<TodoRepo> fixture): base(output, fixture) { }
+                ConfigurationFactory<TodoRepo> fixture)
+            : base(output, fixture) { }
  // test methods...
 }
 ```
@@ -77,9 +79,11 @@ ReadonlyTemporalRepoTests exposes two public properties.
 
 ### Example
 ```C#
-public class TodoRepoTests : ReadonlyTemporalRepoTests<TodoRepo, Todo, TodoContext, TodoHistoryContext> {
+public class TodoRepoTests : ReadonlyTemporalRepoTests<
+            TodoRepo, Todo, TodoContext, TodoHistoryContext> {
         public TodoRepoTests(ITestOutputHelper output, 
-                ConfigurationFactory<TodoRepo> fixture): base(output, fixture) { }
+                ConfigurationFactory<TodoRepo> fixture)
+            : base(output, fixture) { }
  // test methods...
 }
 ```
