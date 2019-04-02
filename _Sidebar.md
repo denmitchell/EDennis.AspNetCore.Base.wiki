@@ -19,7 +19,7 @@
    * [Xunit Support Classes](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes)
       * [Repo Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#Repo-Tests)
          * [Readonly](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ReadonlyRepoTests-Class)
-         * [Readonly Temporal](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ReadonlyTemporalRepoTests Class)
+         * [Readonly Temporal](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ReadonlyTemporalRepoTests-Class)
          * [Writeable](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#WriteableRepoTests-Class)
          * [Writeable Temporal](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#WriteableTemporalRepoTests-Class)
       * [Controller Tests](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#Controller-Tests)
