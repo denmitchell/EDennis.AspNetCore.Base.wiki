@@ -182,12 +182,12 @@ public class TodoRepoTests : WriteableTemporalRepoTests<
 ### Example
 [AgencyInvestigatorCheckRepoTests](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/EDennis.Samples.Hr.InternalApi2.Tests/AgencyInvestigatorCheckRepoTests.cs)
 
-
-
-
-
 # Controller Tests
+
+EDennis.AspNetCore.Base does not provide any base test classes for testing controller methods directly.  Instead, the library provides factory classes that make it easy to instantiate controllers with Repo or ApiClient dependencies in their constructors.  The factory classes provide flexibility over base classes -- allowing the developer to inject _any number and kind_ of Repo classes and _any number and kind_ of ApiClient classes into a controller for testing. 
+
 _(to be continued)_
+
 ## TestRepoFactory Class
 _(to be continued)_
 ## TestApiClientFactory Class
