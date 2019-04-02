@@ -1,4 +1,7 @@
-* [Home](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki)
+[Home](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki)
+
+***
+
 * [Parallel Architecture](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Parallel-Architecture)
 * Development Support
    * [Temporal Entities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Temporal-Entities)
