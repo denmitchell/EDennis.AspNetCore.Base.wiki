@@ -92,7 +92,49 @@ public class TodoRepoTests : ReadonlyTemporalRepoTests<
 
 
 ## WriteableRepoTests Class
-_(to be continued)_
+
+This class instantiates a WriteableRepo for use in directly testing the repo's public methods.  The instantiated repo is exposed as a property called Repo.
+
+### Type Parameters
+WriteableRepoTests has three type parameters.
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TRepo` | The type of the instantiate repo, which must extend WriteableRepo<TEntity,TContext> |
+| `TEntity` | TEntity is a class with a default constructor |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
+
+### Constructor
+WriteableRepoTests has a single constructor with two required arguments and one optional argument.
+
+| Parameter | Required? | Description |
+| --- | --- | --- |
+| `ITestOutputHelper output` | Yes | The Xunit helper class for piping messages to the test output console |
+| `ConfigurationFactory<TRepo> fixture` | Yes | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
+| `string userName` | No | The SysUser value to attached to the updated record (default = "tester@example.org") |
+
+### Properties
+WriteableRepoTests exposes two public properties.
+
+| Property | Description |
+| --- | --- |
+| `public TRepo Repo` | Provides direct access to the Repo object |
+| `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
+
+### Example
+```C#
+public class TodoRepoTests : WriteableRepoTests<
+                   TodoRepo, Todo, TodoContext> {
+        public TodoRepoTests(ITestOutputHelper output, 
+                ConfigurationFactory<TodoRepo> fixture, "bob@example.org")
+            : base(output, fixture) { }
+ // test methods...
+}
+```
+### Example
+[AgencyOnlineCheckRepoTests](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/EDennis.Samples.Hr.InternalApi2.Tests/AgencyOnlineCheckRepoTests.cs)
+
+
 ## WriteableTemporalRepoTests Class
 _(to be continued)_
 
