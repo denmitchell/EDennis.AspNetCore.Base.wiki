@@ -186,10 +186,28 @@ public class TodoRepoTests : WriteableTemporalRepoTests<
 
 EDennis.AspNetCore.Base does not provide any base test classes for testing controller methods directly.  Instead, the library provides factory classes that make it easy to instantiate controllers with Repo or ApiClient dependencies in their constructors.  The factory classes provide flexibility over base classes -- allowing the developer to inject _any number and kind_ of Repo classes and _any number and kind_ of ApiClient classes into a controller for testing. 
 
+## TestRepoFactory Class
+
+The TestRepoFactory class provides static methods for instantiating each of the four kinds of repos (readonly, readonly-temporal, writeable, and writeable-temporal), as well as for retrieving the in-memory database name (instance name). 
+
+### Methods
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TRepo` | The type of the instantiate repo, which must extend WriteableTemporalRepo<TEntity,TContext> |
+| `TEntity` | TEntity is a class with a default constructor |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext (for current records) |
+| `T` | T is any class in the project that holds the relevant appsettings.Development.json (can be TRepo) |
+
+| Method |
+| --- | 
+| `public TRepo CreateReadonlyRepo<TRepo,TEntity,TContext,T>(ConfigurationFactory<T> fixture)` |
+| `public TRepo CreateReadonlyTemporalRepo<TRepo,TEntity,TContext,THistoryContext, T>(ConfigurationFactory<T> fixture)` |
+| `public TRepo CreateWriteableRepo<TRepo,TEntity,TContext,T>(ConfigurationFactory<T> fixture, string testUser = DEFAULT_USER)` |
+| `public TRepo CreateReadonlyRepo<TRepo,TEntity,TContext,THistoryContext,T>(ConfigurationFactory<T> fixture, string testUser = DEFAULT_USER)` |
+
 _(to be continued)_
 
-## TestRepoFactory Class
-_(to be continued)_
 ## TestApiClientFactory Class
 _(to be continued)_
 
