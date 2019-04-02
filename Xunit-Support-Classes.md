@@ -14,7 +14,7 @@ ReadonlyRepoTests has three type parameters.
 | Type Parameter | Constraints |
 | --- | --- |
 | `TRepo` | The type of the instantiate repo, which must extend ReadonlyRepo<TEntity,TContext> |
-| `TEntity` | TEntity is a class with a default constructor and implements IEFCoreTemporalModel |
+| `TEntity` | TEntity is a class with a default constructor |
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
 
 ### Constructor
@@ -26,11 +26,12 @@ ReadonlyRepoTests has a single constructor with two arguments.
 | `ConfigurationFactory<TRepo> fixture` | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
 
 ### Properties
-ReadonlyRepoTests exposes one public property, the repo itself.
+ReadonlyRepoTests exposes two public properties.
 
 | Property | Description |
 | --- | --- |
 | `public TRepo Repo` | Provides direct access to the Repo object |
+| `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
 
 ### Example
 ```C#
@@ -45,7 +46,47 @@ public class TodoRepoTests : ReadonlyRepoTests<TodoRepo, Todo, TodoContext> {
 
 
 ## ReadonlyTemporalRepoTests Class
-_(to be continued)_
+
+This class instantiates a ReadonlyTemporalRepo for use in directly testing the repo's public methods.  The instantiated repo is exposed as a property called Repo.
+
+### Type Parameters
+ReadonlyTemporalRepoTests has four type parameters.
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TRepo` | The type of the instantiate repo, which must extend ReadonlyRepo<TEntity,TContext> |
+| `TEntity` | TEntity is a class with a default constructor and implements IEFCoreTemporalModel |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext (for current records) |
+| `THistoryContext` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext (for history records) |
+
+### Constructor
+ReadonlyTemporalRepoTests has a single constructor with two arguments.
+
+| Parameter | Description |
+| --- | --- |
+| `ITestOutputHelper output` | The Xunit helper class for piping messages to the test output console |
+| `ConfigurationFactory<TRepo> fixture` | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
+
+### Properties
+ReadonlyTemporalRepoTests exposes two public properties.
+
+| Property | Description |
+| --- | --- |
+| `public TRepo Repo` | Provides direct access to the Repo object |
+| `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
+
+### Example
+```C#
+public class TodoRepoTests : ReadonlyTemporalRepoTests<TodoRepo, Todo, TodoContext, TodoHistoryContext> {
+        public TodoRepoTests(ITestOutputHelper output, 
+                ConfigurationFactory<TodoRepo> fixture): base(output, fixture) { }
+ // test methods...
+}
+```
+### Example
+[FederalAgencyBackgroundCheckRepoTests](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/EDennis.Samples.Hr.InternalApi2.Tests/FederalAgencyBackgroundCheckRepoTests.cs)
+
+
 ## WriteableRepoTests Class
 _(to be continued)_
 ## WriteableTemporalRepoTests Class
