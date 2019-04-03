@@ -208,8 +208,8 @@ The TestRepoFactory class provides static methods for instantiating each of the 
 | `public TRepo CreateReadonlyRepo<TRepo,TEntity,TContext,THistoryContext,T>(ConfigurationFactory<T> factory, string testUser = DEFAULT_USER)` |
 
 ```C#
-\\...
-\\constructor...
+//...
+//constructor...
 public TodoControllerTests(ITestOutputHelper output, 
                  ConfigurationFactory<TodoController> factory){
 
@@ -222,7 +222,7 @@ public TodoControllerTests(ITestOutputHelper output,
     //construct a new controller, passing in the repo(s) and a logger
     _ctlr = new TodoController(_repo, new Logger<TodoController>(new LoggerFactory()));
 }
-\\test methods ...
+//test methods ...
 ```
 
 ## TestApiClientFactory Class
@@ -243,8 +243,8 @@ The TestApiClientFactory class provides static methods for instantiating ApiClie
 
 ```C#
 using A = Namespace.For.TargetApi;
-\\...
-\\constructor...
+//...
+//constructor...
 public TodoApiClientTests(ITestOutputHelper output, 
                  ApiLauncherFactory<A.Startup> factory){
 
@@ -257,7 +257,7 @@ public TodoApiClientTests(ITestOutputHelper output,
     //construct a new controller, passing in the api client(s) and a logger
     _ctlr = new TodoController(_api, new Logger<TodoController>(new LoggerFactory()));
 }
-\\test methods ...
+//test methods ...
 ```
 
 # ApiClient Tests
