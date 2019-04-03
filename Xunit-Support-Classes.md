@@ -261,10 +261,18 @@ public TodoExternalControllerTests(ITestOutputHelper output,
 ```
 
 # ApiClient Tests
-_(to be continued)_
+
+With the current library, developers have the ability to define different entry points for tests, including directly testing repo methods or directly testing controller methods.  Developers also have the ability to directly test ApiClient methods.  ApiClients follow the typed HttpClient pattern recommended by Microsoft.  Normally, HttpClient instances are injected into an ApiClient class by the AspNetCore DI engine.  When directly testing ApiClients, however, HttpClient instances must be created by the developer (or a base class) in order to manually instantiate the ApiClient.  Also, the API with which the ApiClient communicates must be launched and the API's base address must be known to the ApiClient.  Thankfully, the current library takes care of both of these tasks.
+
+EDennis.AspNetCore.Base provides two base test classes for directly testing ApiClients, one class for read-only APIs and the other class for writeable APIs.  Both of the test classes use ApiLauncher-like code behind the scenes to launch the target APIs.  Why not simply use WebApplicationFactory?  Although WebApplicationFactory provides a lot of flexibility, it doesn't provide the developer with a static base address for the ApiClient to use.  The developer can subclass the WebApplicationFactory class in order to provide additional configurations, but most of this work can be avoided by using an appropriate base class from the current library. 
 
 ## ReadonlyApiClientTests Class
+
+The ReadonlyApiClientTests class makes it relatively easy to directly test an ApiClient that communicates with an API project that is read-only and does not have a need for in-memory databases during testing.  
+
 _(to be continued)_
+
+
 ## WriteableApiClientTests Class
 _(to be continued)_
 
