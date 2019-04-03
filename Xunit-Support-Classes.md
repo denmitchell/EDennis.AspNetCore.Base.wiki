@@ -245,7 +245,7 @@ The TestApiClientFactory class provides static methods for instantiating ApiClie
 using A = Namespace.For.TargetApi;
 //...
 //constructor...
-public TodoApiClientTests(ITestOutputHelper output, 
+public TodoExternalControllerTests(ITestOutputHelper output, 
                  ApiLauncherFactory<A.Startup> factory){
 
     _output = output;
@@ -255,7 +255,7 @@ public TodoApiClientTests(ITestOutputHelper output,
         TodoApiClient, A.Startup>(factory);
 
     //construct a new controller, passing in the api client(s) and a logger
-    _ctlr = new TodoController(_api, new Logger<TodoController>(new LoggerFactory()));
+    _ctlr = new TodoExternalController(_api, new Logger<TodoController>(new LoggerFactory()));
 }
 //test methods ...
 ```
