@@ -296,9 +296,9 @@ ReadonlyApiClientRepoTests exposes three public properties.
 | `public string InstanceName` | The generated name of the in-memory database |
 
 ### Example
+```C#
 using A = Namespace.For.TargetApi;
 //...
-```C#
 public class TodoApiClientTests : ReadonlyApiClientTests<
             TodoApiClient, A.Startup> {
         public TodoApiClientTests(ITestOutputHelper output, 
@@ -338,9 +338,9 @@ WriteableApiClientRepoTests exposes three public properties.
 | `public string InstanceName` | The generated name of the in-memory database |
 
 ### Example
+```C#
 using A = Namespace.For.TargetApi;
 //...
-```C#
 public class TodoApiClientTests : WriteableApiClientTests<
             TodoApiClient, A.Startup> {
         public TodoApiClientTests(ITestOutputHelper output, 
