@@ -268,13 +268,87 @@ EDennis.AspNetCore.Base provides two base test classes for directly testing ApiC
 
 ## ReadonlyApiClientTests Class
 
-The ReadonlyApiClientTests class makes it relatively easy to directly test an ApiClient that communicates with an API project that is read-only and does not have a need for in-memory databases during testing.  
+The ReadonlyApiClientTests class makes it relatively easy to directly test an ApiClient that communicates with an API project that is read-only.  Such a project would not have a need for on-the-fly-generated in-memory databases during testing.  
 
-_(to be continued)_
+### Type Parameters
+ReadonlyApiClientTests has two type parameters.
 
+| Type Parameter | Constraints |
+| --- | --- |
+| `TClient` | The type of the instantiated ApiClient |
+| `TStartup` | The Startup class of the target API to which the ApiClient points |
+
+### Constructor
+ReadonlyApiClientTests has a single constructor with two arguments.
+
+| Parameter | Description |
+| --- | --- |
+| `ITestOutputHelper output`<img width=250/> | The Xunit helper class for piping messages to the test output console |
+| `ApiLauncherFactory<TStartup> factory` | A class for launching the target API, where TStartup is the entry point |
+
+### Properties
+ReadonlyApiClientRepoTests exposes three public properties.
+
+| Property | Description |
+| --- | --- |
+| `public TClient ApiClient`<img width=250/> | Provides direct access to the ApiClient object |
+| `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
+| `public string InstanceName` | The generated name of the in-memory database |
+
+### Example
+using A = Namespace.For.TargetApi;
+//...
+```C#
+public class TodoApiClientTests : ReadonlyApiClientTests<
+            TodoApiClient, A.Startup> {
+        public TodoApiClientTests(ITestOutputHelper output, 
+                ApiLauncher<A.Startup> factory)
+            : base(output, factory) { }
+ // test methods...
+}
+```
 
 ## WriteableApiClientTests Class
-_(to be continued)_
+
+The WriteableApiClientTests class is similar to the ReadolyApiClientTests class, except that it targets APIs with writeable operations.  It is assumed that such a project would need an on-the-fly-generated in-memory databases during testing.  
+
+### Type Parameters
+WriteableApiClientTests has two type parameters.
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TClient` | The type of the instantiated ApiClient |
+| `TStartup` | The Startup class of the target API to which the ApiClient points |
+
+### Constructor
+WriteableApiClientTests has a single constructor with two arguments.
+
+| Parameter | Description |
+| --- | --- |
+| `ITestOutputHelper output`<img width=250/> | The Xunit helper class for piping messages to the test output console |
+| `ApiLauncherFactory<TStartup> factory` | A class for launching the target API, where TStartup is the entry point |
+
+### Properties
+WriteableApiClientRepoTests exposes three public properties.
+
+| Property | Description |
+| --- | --- |
+| `public TClient ApiClient`<img width=250/> | Provides direct access to the ApiClient object |
+| `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
+| `public string InstanceName` | The generated name of the in-memory database |
+
+### Example
+using A = Namespace.For.TargetApi;
+//...
+```C#
+public class TodoApiClientTests : WriteableApiClientTests<
+            TodoApiClient, A.Startup> {
+        public TodoApiClientTests(ITestOutputHelper output, 
+                ApiLauncher<A.Startup> factory)
+            : base(output, factory) { }
+ // test methods...
+}
+```
 
 # Endpoint Tests
 _(to be continued)_
