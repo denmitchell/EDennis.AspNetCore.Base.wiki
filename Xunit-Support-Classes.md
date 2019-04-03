@@ -18,7 +18,7 @@ ReadonlyRepoTests has three type parameters.
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
 
 ### Constructor
-ReadonlyRepoTests has a single constructor with two arguments.
+ReadonlyRepoTests has a single constructor with two arguments.  The arguments for the constructor are injected into the test by the unit testing runtime.
 
 | Parameter | Description |
 | --- | --- |
@@ -62,7 +62,7 @@ ReadonlyTemporalRepoTests has four type parameters.
 | `THistoryContext` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext (for history records) |
 
 ### Constructor
-ReadonlyTemporalRepoTests has a single constructor with two arguments.
+ReadonlyTemporalRepoTests has a single constructor with two arguments.  The arguments for the constructor are injected into the test by the unit testing runtime.
 
 | Parameter | Description |
 | --- | --- |
@@ -105,7 +105,7 @@ WriteableRepoTests has three type parameters.
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
 
 ### Constructor
-WriteableRepoTests has a single constructor with two required arguments and one optional argument.
+WriteableRepoTests has a single constructor with two required arguments and one optional argument.  The required arguments for the constructor are injected into the test by the unit testing runtime.
 
 | Parameter | Required? | Description |
 | --- | --- | --- |
@@ -151,7 +151,7 @@ WriteableTemporalRepoTests has four type parameters.
 | `THistoryContext` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext (for history records) |
 
 ### Constructor
-WriteableTemporalRepoTests has a single constructor with two required arguments and one optional argument.
+WriteableTemporalRepoTests has a single constructor with two required arguments and one optional argument.  The required arguments for the constructor are injected into the test by the unit testing runtime.
 
 | Parameter | Required? | Description |
 | --- | --- | --- |
@@ -279,7 +279,7 @@ ReadonlyApiClientTests has two type parameters.
 | `TStartup` | The Startup class of the target API to which the ApiClient points |
 
 ### Constructor
-ReadonlyApiClientTests has a single constructor with two arguments.
+ReadonlyApiClientTests has a single constructor with two arguments.  The arguments for the constructor are injected into the test by the unit testing runtime.
 
 | Parameter | Description |
 | --- | --- |
@@ -321,7 +321,7 @@ WriteableApiClientTests has two type parameters.
 | `TStartup` | The Startup class of the target API to which the ApiClient points |
 
 ### Constructor
-WriteableApiClientTests has a single constructor with two arguments.
+WriteableApiClientTests has a single constructor with two arguments.  The arguments for the constructor are injected into the test by the unit testing runtime.
 
 | Parameter | Description |
 | --- | --- |
@@ -351,26 +351,101 @@ public class TodoApiClientTests : WriteableApiClientTests<
 ```
 
 # Endpoint Tests
-_(to be continued)_
+
+Endpoint Tests are tests where the system under test is entered through an HTTP request to a specific URL.  Endpoint tests are tests that most closely conform to Microsoft's examples of [Integration Testing](https://docs.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-2.2); however, they are intended to target API endpoints, rather than endpoints that return HTML.
+
+Endpoint tests make use of a subclass of Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory.  The subclass-specific code ensures that the target project's appsettings.Development.json is read into the IConfiguration singleton of the test server. 
+
+There are two kinds of endpoint tests, depending upon whether the target API has read-only operations or has writeable operations.  Importantly, while the subclassed WebApplicationFactory does launch a test server for the target API, it does not launch any child APIs.  Instead, these child APIs can be launched by configuring an ApiLauncher for each API.  (For more details, see [ApiLauncher](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/API-Launcher)).
 
 ## ReadonlyEndpointTests Class
-_(to be continued)_
-## ReadonlyTemporalEndpointTests Class
-_(to be continued)_
+
+The ReadonlyEndpointTests class facilitates development of tests that target read-only APIs -- or more specifically, those APIs that do not directly or indirectly (e.g., through a child API) insert, update, or delete records in a database.  It is assumed that those kinds of APIs would have no need for an generated-on-the-fly in-memory databases for testing.
+
+### Type Parameters
+ReadonlyEndpointTests has one type parameter.
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TStartup` | The Startup class of the target API |
+
+### Constructor
+ReadonlyEndpointTests has a single constructor with two arguments.  The arguments for the constructor are injected into the test by the unit testing runtime.
+
+| Parameter | Description |
+| --- | --- |
+| `ITestOutputHelper output`<img width=250/> | The Xunit helper class for piping messages to the test output console |
+| `ConfiguringWebApplicationFactory<TStartup>` | A class for launching the target API, where TStartup is the entry point |
+
+### Properties
+ReadonlyEndpointTests exposes three public properties.
+
+| Property | Description |
+| --- | --- |
+| `public HttpClient HttpClient`<img width=250/> | Provides direct access to the HttpClient object |
+| `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
+| `public string InstanceName` | The generated name of the in-memory database |
+
+### Example
+```C#
+using A = Namespace.For.TargetApi;
+//...
+public class TodoEndpointTests : ReadonlyEndpointTests<A.Startup> {
+        public TodoEndpointTests(ITestOutputHelper output, 
+                ConfiguringWebApplicationFactory<A.Startup> factory)
+            : base(output, factory) { }
+ // test methods...
+}
+```
+
 ## WriteableEndpointTests Class
-_(to be continued)_
-## WriteableTemporalEndpointTests Class 
-_(to be continued)_
+
+The WriteableEndpointTests class facilitates development of tests that target writeable APIs -- or more specifically, those APIs that may directly or indirectly (e.g., through a child API) insert, update, or delete records in a database.  It is assumed that those kinds of APIs have need for an generated-on-the-fly in-memory databases for testing.
+
+### Type Parameters
+WriteableEndpointTests has one type parameter.
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TStartup` | The Startup class of the target API |
+
+### Constructor
+WriteableEndpointTests has a single constructor with two arguments.  The arguments for the constructor are injected into the test by the unit testing runtime.
+
+| Parameter | Description |
+| --- | --- |
+| `ITestOutputHelper output`<img width=250/> | The Xunit helper class for piping messages to the test output console |
+| `ConfiguringWebApplicationFactory<TStartup>` | A class for launching the target API, where TStartup is the entry point |
+
+### Properties
+WriteableEndpointTests exposes three public properties.
+
+| Property | Description |
+| --- | --- |
+| `public HttpClient HttpClient`<img width=250/> | Provides direct access to the HttpClient object |
+| `public ITestOutputHelper Output` | The Xunit.Abstractions helper object for writing to the test output console |
+| `public string InstanceName` | The generated name of the in-memory database |
+
+### Example
+```C#
+using A = Namespace.For.TargetApi;
+//...
+public class TodoEndpointTests : WriteableEndpointTests<A.Startup> {
+        public TodoEndpointTests(ITestOutputHelper output, 
+                ConfiguringWebApplicationFactory<A.Startup> factory)
+            : base(output, factory) { }
+ // test methods...
+}
+```
 
 # Other Factory and Support Classes
-_(to be continued)_
-## ConfigurationFactory Class
-_(to be continued)_
-## ConfiguringWebApplicationFactory Class
-_(to be continued)_
-## ApiLauncherFactory Class
-_(to be continued)_
-## TestHttpClientFactory Class
-_(to be continued)_
-## ClassInfo Class 
-_(to be continued)_
+
+Five additional classes provide support to the base test classes described above. 
+
+| Class | Description |
+| --- | --- |
+| ConfigurationFactory | Ensures that the application Configuration object is built from the correct appsettings.Development.json  |
+| ConfiguringWebApplicationFactory | Extends WebApplicationFactory and also provides the same functionality as ConfigurationFactory |
+| ApiLauncherFactory | Launches a target API and also provides the same functionality as ConfigurationFactory |
+| TestHttpClientFactory | Creates HttpClient instances for use in tests |
+| ClassInfo | Finds the appropriate appsettings.Development.json for a target class |
