@@ -13,7 +13,7 @@ ReadonlyRepoTests has three type parameters.
 
 | Type Parameter | Constraints |
 | --- | --- |
-| `TRepo`<img width=250/> | The type of the instantiate repo, which must extend ReadonlyRepo<TEntity,TContext> |
+| `TRepo`<img width=250/> | The type of the instantiated repo, which must extend ReadonlyRepo<TEntity,TContext> |
 | `TEntity` | TEntity is a class with a default constructor |
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
 
@@ -38,8 +38,8 @@ ReadonlyRepoTests exposes two public properties.
 public class TodoRepoTests : ReadonlyRepoTests<
                    TodoRepo, Todo, TodoContext> {
         public TodoRepoTests(ITestOutputHelper output, 
-                ConfigurationFactory<TodoRepo> fixture)
-            : base(output, fixture) { }
+                ConfigurationFactory<TodoRepo> factory)
+            : base(output, factory) { }
  // test methods...
 }
 ```
@@ -56,7 +56,7 @@ ReadonlyTemporalRepoTests has four type parameters.
 
 | Type Parameter | Constraints |
 | --- | --- |
-| `TRepo` | The type of the instantiate repo, which must extend ReadonlyRepo<TEntity,TContext> |
+| `TRepo` | The type of the instantiated repo, which must extend ReadonlyRepo<TEntity,TContext> |
 | `TEntity` | TEntity is a class with a default constructor and implements IEFCoreTemporalModel |
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext (for current records) |
 | `THistoryContext` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext (for history records) |
@@ -67,7 +67,7 @@ ReadonlyTemporalRepoTests has a single constructor with two arguments.
 | Parameter | Description |
 | --- | --- |
 | `ITestOutputHelper output`<img width=250/> | The Xunit helper class for piping messages to the test output console |
-| `ConfigurationFactory<TRepo> fixture` | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
+| `ConfigurationFactory<TRepo> factory` | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
 
 ### Properties
 ReadonlyTemporalRepoTests exposes two public properties.
@@ -82,8 +82,8 @@ ReadonlyTemporalRepoTests exposes two public properties.
 public class TodoRepoTests : ReadonlyTemporalRepoTests<
             TodoRepo, Todo, TodoContext, TodoHistoryContext> {
         public TodoRepoTests(ITestOutputHelper output, 
-                ConfigurationFactory<TodoRepo> fixture)
-            : base(output, fixture) { }
+                ConfigurationFactory<TodoRepo> factory)
+            : base(output, factory) { }
  // test methods...
 }
 ```
@@ -100,7 +100,7 @@ WriteableRepoTests has three type parameters.
 
 | Type Parameter | Constraints |
 | --- | --- |
-| `TRepo` | The type of the instantiate repo, which must extend WriteableRepo<TEntity,TContext> |
+| `TRepo` | The type of the instantiated repo, which must extend WriteableRepo<TEntity,TContext> |
 | `TEntity` | TEntity is a class with a default constructor |
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
 
@@ -110,7 +110,7 @@ WriteableRepoTests has a single constructor with two required arguments and one 
 | Parameter | Required? | Description |
 | --- | --- | --- |
 | `ITestOutputHelper output`<img width=250/> | Yes | The Xunit helper class for piping messages to the test output console |
-| `ConfigurationFactory<TRepo> fixture` | Yes | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
+| `ConfigurationFactory<TRepo> factory` | Yes | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
 | `string userName` | No | The SysUser value to attached to the updated record (default = "tester@example.org") |
 
 ### Properties
@@ -127,8 +127,8 @@ WriteableRepoTests exposes three public properties.
 public class TodoRepoTests : WriteableRepoTests<
                    TodoRepo, Todo, TodoContext> {
         public TodoRepoTests(ITestOutputHelper output, 
-                ConfigurationFactory<TodoRepo> fixture, "bob@example.org")
-            : base(output, fixture) { }
+                ConfigurationFactory<TodoRepo> factory, "bob@example.org")
+            : base(output, factory) { }
  // test methods...
 }
 ```
@@ -145,7 +145,7 @@ WriteableTemporalRepoTests has four type parameters.
 
 | Type Parameter | Constraints |
 | --- | --- |
-| `TRepo` | The type of the instantiate repo, which must extend WriteableTemporalRepo<TEntity,TContext> |
+| `TRepo` | The type of the instantiated repo, which must extend WriteableTemporalRepo<TEntity,TContext> |
 | `TEntity` | TEntity is a class with a default constructor |
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext (for current records) |
 | `THistoryContext` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext (for history records) |
@@ -156,7 +156,7 @@ WriteableTemporalRepoTests has a single constructor with two required arguments 
 | Parameter | Required? | Description |
 | --- | --- | --- |
 | `ITestOutputHelper output`<img width=250/> | Yes | The Xunit helper class for piping messages to the test output console |
-| `ConfigurationFactory<TRepo> fixture` | Yes | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
+| `ConfigurationFactory<TRepo> factory` | Yes | A class for finding the applicable appsettings.Development.json file and generating an IConfiguration from that file |
 | `string userName` | No | The SysUser value to attached to the updated record (default = "tester@example.org") |
 
 ### Properties
@@ -174,8 +174,8 @@ WriteableTemporalRepoTests exposes four public properties.
 public class TodoRepoTests : WriteableTemporalRepoTests<
                    TodoRepo, Todo, TodoContext, TodoHistoryContext> {
         public TodoRepoTests(ITestOutputHelper output, 
-                ConfigurationFactory<TodoRepo> fixture, "alice@example.org")
-            : base(output, fixture) { }
+                ConfigurationFactory<TodoRepo> factory, "alice@example.org")
+            : base(output, factory) { }
  // test methods...
 }
 ```
@@ -188,28 +188,77 @@ EDennis.AspNetCore.Base does not provide any base test classes for testing contr
 
 ## TestRepoFactory Class
 
-The TestRepoFactory class provides static methods for instantiating each of the four kinds of repos (readonly, readonly-temporal, writeable, and writeable-temporal), as well as for retrieving the in-memory database name (instance name). 
+The TestRepoFactory class provides static methods for instantiating each of the four kinds of repos (readonly, readonly-temporal, writeable, and writeable-temporal), as well as for retrieving the in-memory database name (instance name).   This factory class can be used to test controllers that take one or more Repo objects as constructor parameters.
 
 ### Methods
 
 | Type Parameter | Constraints |
 | --- | --- |
-| `TRepo` | The type of the instantiate repo, which must extend WriteableTemporalRepo<TEntity,TContext> |
+| `TRepo` | The type of the instantiated repo, which must extend WriteableTemporalRepo<TEntity,TContext> |
 | `TEntity` | TEntity is a class with a default constructor |
 | `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext (for current records) |
+| `THistory` | THistoryContext extends Microsoft.EntityFrameworkCore.DbContext (for history records) |
 | `T` | T is any class in the project that holds the relevant appsettings.Development.json (can be TRepo) |
 
 | Method |
 | --- | 
-| `public TRepo CreateReadonlyRepo<TRepo,TEntity,TContext,T>(ConfigurationFactory<T> fixture)` |
-| `public TRepo CreateReadonlyTemporalRepo<TRepo,TEntity,TContext,THistoryContext, T>(ConfigurationFactory<T> fixture)` |
-| `public TRepo CreateWriteableRepo<TRepo,TEntity,TContext,T>(ConfigurationFactory<T> fixture, string testUser = DEFAULT_USER)` |
-| `public TRepo CreateReadonlyRepo<TRepo,TEntity,TContext,THistoryContext,T>(ConfigurationFactory<T> fixture, string testUser = DEFAULT_USER)` |
+| `public TRepo CreateReadonlyRepo<TRepo,TEntity,TContext,T>(ConfigurationFactory<T> factory)` |
+| `public TRepo CreateReadonlyTemporalRepo<TRepo,TEntity,TContext,THistoryContext, T>(ConfigurationFactory<T> factory)` |
+| `public TRepo CreateWriteableRepo<TRepo,TEntity,TContext,T>(ConfigurationFactory<T> factory, string testUser = DEFAULT_USER)` |
+| `public TRepo CreateReadonlyRepo<TRepo,TEntity,TContext,THistoryContext,T>(ConfigurationFactory<T> factory, string testUser = DEFAULT_USER)` |
 
-_(to be continued)_
+```C#
+\\...
+\\constructor...
+public TodoControllerTests(ITestOutputHelper output, 
+                 ConfigurationFactory<TodoController> factory){
+
+    _output = output;
+
+    //create one or more repos using factory method
+    _repo = TestRepoFactory.CreateWriteableTemporalRepo<
+        TodoRepo, Todo, TodoDbContext, TodoHistoryDbContext, TodoController>(factory);
+
+    //construct a new controller, passing in the repo(s) and a logger
+    _ctlr = new TodoController(_repo, new Logger<TodoController>(new LoggerFactory()));
+}
+\\test methods ...
+```
 
 ## TestApiClientFactory Class
-_(to be continued)_
+
+The TestApiClientFactory class provides static methods for instantiating ApiClients for writeable or readonly endpoints, as well as for retrieving the associated in-memory database name (instance name).  This factory class can be used to test controllers that take one or more ApiClient objects as constructor parameters.
+
+### Methods
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TClient` | The type of the instantiated ApiClient |
+| `TStartup` | The Startup class of the target API to which the ApiClient points |
+
+| Method |
+| --- | 
+| `public TRepo CreateReadonlyClient<TClient,TStartup>(ApiLauncherFactory<TStartup> factory)` |
+| `public TRepo CreateWriteableClient<TClient,TStartup>(ApiLauncherFactory<TStartup> factory, string testUser = DEFAULT_USER)` |
+
+```C#
+using A = Namespace.For.TargetApi;
+\\...
+\\constructor...
+public TodoApiClientTests(ITestOutputHelper output, 
+                 ApiLauncherFactory<A.Startup> factory){
+
+    _output = output;
+
+    //create one or more API clients using factory method
+    _api = TestRepoFactory.CreateWriteableClient<
+        TodoApiClient, A.Startup>(factory);
+
+    //construct a new controller, passing in the api client(s) and a logger
+    _ctlr = new TodoController(_api, new Logger<TodoController>(new LoggerFactory()));
+}
+\\test methods ...
+```
 
 # ApiClient Tests
 _(to be continued)_
