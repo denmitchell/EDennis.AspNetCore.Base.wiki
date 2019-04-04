@@ -42,7 +42,9 @@ Testing Support
       * [ConfiguringWebApplicationFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ConfiguringWebApplicationFactory-Class)
       * [TestHttpClientFactory](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#TestHttpClientFactory-Class)
       * [ClassInfo](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Xunit-Support-Classes#ClassInfo-Class)
-* [Security Utilities](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/Testing-Security-Utilities)
+* [Security Utilities]
+   * [AutoLoginMiddleware](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/AutoLoginMiddleware)
+   * [MockClientAuthorizationMiddleware](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/MockClientAuthorizationMiddleware)
 ***
 Related Projects
 ***
