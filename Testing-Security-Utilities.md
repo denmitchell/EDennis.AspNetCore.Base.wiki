@@ -6,14 +6,100 @@ EDennis.AspNetCore.Base provides two middleware classes that are designed to imp
 
 AutoLoginMiddleware is ASP.NET Core middleware that builds a user principal with one or more claims.  Each mock user is configured in appsettings.Development.json.  Optionally, the developer can setup separate launch profiles for each mock user.
 
-## IConfiguration (appsettings.Development.json)
-_(to be continued)_
+## IConfiguration
+The appsettings.Development.json file must contain an "AutoLogin" section in which one or more mock users are defined.  Each user must have a "Claims" property, which holds an array of MockClaim objects (properties = Type, Value).  If more than one mock user is defined and no AutoLogin launch settings are active, then the mock user having the property "Default" equal to true is selected.
+
+### Example
+
+```json
+{
+  "AutoLogin": {
+    "alice": {
+      "Default": true,
+      "Claims": [
+        {
+          "Type": "role",
+          "Value": "admin"
+        }
+      ]
+    },
+    "bob": {
+      "Claims": [
+        {
+          "Type": "role",
+          "Value": "readonly"
+        }
+      ]
+    }
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Debug",
+      "System": "Information",
+      "Microsoft": "Information"
+    }
+  }
+}
+```
 
 ## Startup.Configure
-_(to be continued)_
+The current library has an IApplicationBuilder extension method named UseAutoLogin that registers the AutoLoginMiddleware in the application pipeline.  The call to this method must be placed before the call to UseAuthentication in the Configure method of the application's Startup class.
 
-## Optional Launch Profile Configuration (launchSettings.json)
-_(to be continued)_
+### Example
+
+```C#
+       public void Configure(IApplicationBuilder app, IHostingEnvironment env) {
+
+            //...
+            //some code omitted
+
+            app.UseCookiePolicy();
+
+            if (env.IsDevelopment()) {
+                app.UseAutoLogin();
+            }
+
+            app.UseAuthentication();
+
+            app.UseMvc();
+        }
+```
+
+## Optional Launch Profile Configuration
+Often, an application will have multiple user roles.  To facilitate testing of these roles, the current library supports configuration of AutoLogin users as separate launch profiles in launchSettings.json.  The launch profile configuration requires the inclusion of a commandLineArgs property, where the argument AutoLogin is set to the name of one of the mock users defined in appsettings.Development.json.
+
+### Example
+
+```json
+  "profiles": {
+    "AutoLogin=bob": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "commandLineArgs": "AutoLogin=bob",
+      "applicationUrl": "http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "AutoLogin=alice": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "commandLineArgs": "AutoLogin=alice",
+      "applicationUrl": "http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
+```
 
 # MockClientAuthorizationMiddleware
 
