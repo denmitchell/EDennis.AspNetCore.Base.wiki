@@ -48,21 +48,20 @@ The current library has an IApplicationBuilder extension method named UseAutoLog
 ### Example
 
 ```C#
-       public void Configure(IApplicationBuilder app, IHostingEnvironment env) {
+public void Configure(IApplicationBuilder app, IHostingEnvironment env) {
 
-            //...
-            //some code omitted
+    //...
+    //some code omitted
 
-            app.UseCookiePolicy();
+    app.UseCookiePolicy();
 
-            if (env.IsDevelopment()) {
-                app.UseAutoLogin();
-            }
+    if (env.IsDevelopment()) {
+        app.UseAutoLogin();
+    }
 
-            app.UseAuthentication();
-
-            app.UseMvc();
-        }
+    app.UseAuthentication();
+    app.UseMvc();
+}
 ```
 
 ## Optional Launch Profile Configuration
@@ -105,11 +104,127 @@ Often, an application will have multiple user roles.  To facilitate testing of t
 
 MockClientAuthorizationMiddleware is ASP.NET Core middleware that requests an access token from an Identity Server for a particular client and a specific scope (or set of scopes).  Each mock client is configured in appsettings.Development.json.  Optionally, the developer can setup separate launch profiles for each mock client.
 
-## IConfiguration (appsettings.Development.json)
-_(to be continued)_
+## IConfiguration
+The appsettings.Development.json file must contain a "MockClient" section in which one or more mock clients are defined.  Each mock client is a section whose key corresponds to the ClientId configured in Identity Server.  Each mock client section must have a Secret property whose value is set to the Client's secret that is stored in Identity Server.  Finally, each mock client must have a Scopes property that is an array of scope claim values that correspond to the scopes defined in Identity Server (for both the Client and the ApiResource).  In order for the mock client to access a defined API, the API must be configured in the Apis section of appsettings.Development.json and be defined as an ApiResource in Identity Server.
+
+```json
+{
+  "ConnectionStrings": {
+    "HrContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;",
+    "HrHistoryContext": "Server=(localdb)\\mssqllocaldb;Database=Hr;Trusted_Connection=True;"
+  },
+  "Apis": {
+    "IdentityServer": {
+      "ProjectName": "IdentityServer",
+      "SolutionName": "EDennis.AspNetCore.Base",
+      "BaseAddress": null,
+      "IdentityServerSecret": "secret"
+    }
+  },
+  "MockClient": {
+    "Client1": {
+      "Secret": "secret",
+      "Scopes": [
+        "EDennis.Samples.Hr.InternalApi1"
+      ]
+    },
+    "Client2": {
+      "Secret": "secret",
+      "Scopes": [
+        "EDennis.Samples.Hr.InternalApi1.Employee"
+      ]
+    },
+    "Client3": {
+      "Secret": "secret",
+      "Scopes": [
+        "EDennis.Samples.Hr.InternalApi1.Employee.GetEmployee",
+        "EDennis.Samples.Hr.InternalApi1.Employee.GetEmployees"
+      ]
+    }
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Debug",
+      "System": "Information",
+      "Microsoft": "Information"
+    }
+  }
+}
+```
 
 ## Startup.Configure
-_(to be continued)_
+The current library has an IApplicationBuilder extension method named UseMockClientAuthorization that registers the AutoLoginMiddleware in the application pipeline.  The call to this method must be placed before the call to UseAuthentication in the Configure method of the application's Startup class.
+
+### Example
+
+```C#
+public void Configure(IApplicationBuilder app, IHostingEnvironment env) {
+    if (env.IsDevelopment()) {
+        app.UseMockClientAuthorization();
+       //...
+       //some code omitted
+    }
+
+    app.UseAuthentication();
+    app.UseMvc();
+}
+```
 
 ## Optional Launch Profile Configuration (launchSettings.json)
-_(to be continued)_
+
+
+### Example
+To facilitate testing of multiple clients, the current library supports configuration of mock clients as separate launch profiles in launchSettings.json.  The launch profile configuration requires the inclusion of a commandLineArgs property, where the argument MockClient is set to the name of one of the mock clients defined in appsettings.Development.json.
+
+```json
+{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false, 
+    "anonymousAuthentication": true, 
+    "iisExpress": {
+      "applicationUrl": "http://localhost:5000",
+      "sslPort": 0
+    }
+  },
+  "profiles": {
+    "MockClient=Client1": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "http://localhost:5006",
+      "commandLineArgs": "MockClient=Client1",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "MockClient=Client2": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "http://localhost:5006",
+      "commandLineArgs": "MockClient=Client2",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "MockClient=Client3": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "http://localhost:5006",
+      "commandLineArgs": "MockClient=Client3",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
+```
