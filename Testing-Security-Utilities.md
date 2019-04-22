@@ -118,7 +118,7 @@ The appsettings.Development.json file must contain a "MockClient" section in whi
       "ProjectName": "IdentityServer",
       "SolutionName": "EDennis.AspNetCore.Base",
       "BaseAddress": null,
-      "IdentityServerSecret": "secret"
+      "Secret": null
     }
   },
   "MockClient": {
