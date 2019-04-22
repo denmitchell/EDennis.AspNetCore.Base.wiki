@@ -51,12 +51,14 @@ Example appsettings.Development.json:
     "InternalApi1": {
       "SolutionName": "EDennis.AspNetCore.Base",
       "ProjectName": "EDennis.Samples.Hr.InternalApi1",
-      "BaseAddress": null
+      "BaseAddress": null,
+      "Secret": "secret"
     },
     "InternalApi2": {
       "SolutionName": "EDennis.AspNetCore.Base",
       "ProjectName": "EDennis.Samples.Hr.InternalApi2",
-      "BaseAddress": null
+      "BaseAddress": null,
+      "Secret": "secret"
     }
   }
 }
@@ -120,6 +122,7 @@ As with ApiClient, all APIs are configured in an "Apis" section, where the key i
       "SolutionName": "EDennis.AspNetCore.Base",
       "ProjectName": "EDennis.Samples.Hr.InternalApi1",
       "BaseAddress": null,
+      "Secret": "secret",
       "Scopes": [
         "EDennis.Samples.Hr.InternalApi1.Employee.CreateEmployee",
         "EDennis.Samples.Hr.InternalApi1.Employee.GetEmployee",
@@ -130,6 +133,7 @@ As with ApiClient, all APIs are configured in an "Apis" section, where the key i
       "SolutionName": "EDennis.AspNetCore.Base",
       "ProjectName": "EDennis.Samples.Hr.InternalApi2",
       "BaseAddress": null,
+      "Secret": "secret",
       "Scopes": [
         "EDennis.Samples.Hr.InternalApi2"
       ]
@@ -138,7 +142,7 @@ As with ApiClient, all APIs are configured in an "Apis" section, where the key i
       "SolutionName": "EDennis.AspNetCore.Base",
       "ProjectName": "IdentityServer",
       "BaseAddress": null,
-      "IdentityServerSecret":  "secret"
+      "Secret":  null
     }
   }
 }
