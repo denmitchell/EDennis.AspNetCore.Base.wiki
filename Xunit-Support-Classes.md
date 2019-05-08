@@ -266,6 +266,19 @@ With the current library, developers have the ability to define different entry 
 
 EDennis.AspNetCore.Base provides two base test classes for directly testing ApiClients, one class for read-only APIs and the other class for writeable APIs.  Both of the test classes use ApiLauncher-like code behind the scenes to launch the target APIs.  Why not simply use WebApplicationFactory?  Although WebApplicationFactory provides a lot of flexibility, it doesn't provide the developer with a static base address for the ApiClient to use.  The developer can subclass the WebApplicationFactory class in order to provide additional configurations, but most of this work can be avoided by using an appropriate base class from the current library. 
 
+The two ApiClientTests classes require the use of an ICollectionFixture, which injects an instance of an ApiLauncherFactory (used to launch the target API).  For the developer's convenience, the library provides an abstract base class, called ApiClientTestsCollectionBase, which can be extended to provide the necessary ICollectionFixture.  The developer must resolve the two type parameters (one for the ApiClient class and one for the target API's Startup class) to concrete classes.
+
+_NOTE: All test classes that wish to use the test server spun up by the ICollectionFixture, must use the name of the collection as specified in the CollectionDefinition attribute (see below for an example). _
+
+## ApiClientTestsCollectionBase Subclass Example
+
+```C#
+[CollectionDefinition("ApiClient Tests")]
+public class ApiClientTestsCollection 
+    : ApiClientTestsCollectionBase<InternalApi, Samples.Colors.InternalApi.Startup> {
+}
+```
+
 ## ReadonlyApiClientTests Class
 
 The ReadonlyApiClientTests class makes it relatively easy to directly test an ApiClient that communicates with an API project that is read-only.  Such a project would not have a need for on-the-fly-generated in-memory databases during testing.  
@@ -299,6 +312,7 @@ ReadonlyApiClientRepoTests exposes three public properties.
 ```C#
 using A = Namespace.For.TargetApi;
 //...
+[Collection("ApiClient Tests")] //to use ApiClientTestsCollection (see above)
 public class TodoApiClientTests : ReadonlyApiClientTests<
             TodoApiClient, A.Startup> {
         public TodoApiClientTests(ITestOutputHelper output, 
@@ -341,6 +355,7 @@ WriteableApiClientRepoTests exposes three public properties.
 ```C#
 using A = Namespace.For.TargetApi;
 //...
+[Collection("ApiClient Tests")] //to use ApiClientTestsCollection (see above)
 public class TodoApiClientTests : WriteableApiClientTests<
             TodoApiClient, A.Startup> {
         public TodoApiClientTests(ITestOutputHelper output, 
@@ -357,6 +372,20 @@ Endpoint Tests are tests where the system under test is entered through an HTTP 
 Endpoint tests make use of a subclass of Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory.  The subclass-specific code ensures that the target project's appsettings.Development.json is read into the IConfiguration singleton of the test server. 
 
 There are two kinds of endpoint tests, depending upon whether the target API has read-only operations or has writeable operations.  Importantly, while the subclassed WebApplicationFactory does launch a test server for the target API, it does not launch any child APIs.  Instead, these child APIs can be launched by configuring an ApiLauncher for each API.  (For more details, see [ApiLauncher](https://github.com/denmitchell/EDennis.AspNetCore.Base/wiki/API-Launcher)).
+
+The two EndpointTests classes require the use of an ICollectionFixture, which injects an instance of an ConfiguringWebApplicationFactory (used to ensure that appropriate IConfiguration is selected).  For the developer's convenience, the library provides an abstract base class, called EndpointTestsCollectionBase, which can be extended to provide the necessary ICollectionFixture.  The developer must resolve a single type parameter (for the target API's Startup class) to a concrete class.
+
+_NOTE: All test classes that wish to use the test server spun up by the ICollectionFixture, must use the name of the collection as specified in the CollectionDefinition attribute (see below for an example). _
+
+## EndpointTestsCollectionBase Subclass Example
+
+```C#
+[CollectionDefinition("Endpoint Tests")]
+public class EndpointTestsCollection 
+    : EndpointTestsCollectionBase<Startup> {
+}
+```
+
 
 ## ReadonlyEndpointTests Class
 
@@ -390,6 +419,7 @@ ReadonlyEndpointTests exposes three public properties.
 ```C#
 using A = Namespace.For.TargetApi;
 //...
+[Collection("Endpoint Tests")]
 public class TodoEndpointTests : ReadonlyEndpointTests<A.Startup> {
         public TodoEndpointTests(ITestOutputHelper output, 
                 ConfiguringWebApplicationFactory<A.Startup> factory)
@@ -430,6 +460,7 @@ WriteableEndpointTests exposes three public properties.
 ```C#
 using A = Namespace.For.TargetApi;
 //...
+[Collection("Endpoint Tests")]
 public class TodoEndpointTests : WriteableEndpointTests<A.Startup> {
         public TodoEndpointTests(ITestOutputHelper output, 
                 ConfiguringWebApplicationFactory<A.Startup> factory)
