@@ -37,3 +37,38 @@ WriteableController exposes several endpoints.
 | /delete/{id} | `id (int)` | Delete by integer primary key |
 | /delete/async/{id} | _(same as /delete/{id})_ | Asynchronous version of /delete/{id} |
 
+
+# ReadonlyController
+ReadonlyController provides Swagger-friendly endpoints for querying via OData expressions, Dynamic Linq expressions, and DevExtreme.AspNet.Data.DataSourceLoader, as well as Postman-friendly endpoints for calling parameterized stored procedures.
+
+## Type Parameters
+ReadonlyController has two type parameters:
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TEntity` | TEntity is a class with a default constructor |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
+
+## Constructor
+The ReadonlyController constructor accepts one argument:
+* ReadonlyRepo<TEntity, TContext> -- any valid ReadonlyRepo subclass
+
+```C#
+public ReadonlyRepo(ReadonlyRepo<TEntity, TContext> repo)
+```
+
+## Endpoints
+ReadonlyController exposes several endpoints.
+
+| Endpoint | Action Parameters | Description |
+| --- | --- | --- |
+| /odata | `select, orderBy, filter, expand, skip (int?), top (int?)` | Query by OData |
+| /devextreme | `select, sort, filter, skip (int?), take (int?)`, totalSummary, group, groupSummary | Query by DevExtreme |
+| /linq | `select, orderBy, where, skip (int?), take (int?)` | Query by OData |
+| /linq/async | _(same as /linq)_ | Asynchronous version of /linq |
+| /sp | `spName and any number of other parameters` | Query by stored procedure and return a List<dynamic> |
+| /sp/async | _(same as /sp/async)_ | Asynchronous version of /sp/async |
+| /json | `spName and any number of other parameters` | Query by stored procedure and return a JSON string* |
+| /json/async | _(same as /json/async)_ | Asynchronous version of /json/async |
+
+\*The stored procedure must be configured to return JSON as a single varchar column called "Json"
