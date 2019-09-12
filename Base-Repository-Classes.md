@@ -48,6 +48,8 @@ WriteableRepo provides basic CRUD methods, which automatically save data to the 
 | `public virtual async Task<TEntity> UpdateAsync(TEntity entity, params object[] keyValues)` | Asynchronous version of Update |
 | `public virtual void Delete(params object[] keyValues)` | Delete the record with the provided primary key |
 | `public virtual async Task DeleteAsync(params object[] keyValues)` | Asynchronous version of Delete |
+| `public virtual List<dynamic> GetFromDynamicLinq(string where, string orderBy, string select, int? skip, int? take)` | Use Dynamic Linq to query the database |
+| `public virtual async Task<List<dynamic>> GetFromDynamicLinqAsync(string where, string orderBy, string select, int? skip, int? take)` | Asynchronous version of GetFromDynamicLinq |
 
 ## Configuration
 
@@ -203,6 +205,12 @@ ReadonlyRepo provides four read methods that apply to any relational database an
 | `public virtual async Task<T> GetScalarFromSqlAsync<T>(string sql)` | Asynchronous version of GetScalarFromSql |
 | `public virtual string GetFromJsonSql(string fromJsonSql)` | Retrieves a JSON string using the provided FROM JSON SQL Server SELECT statement†|
 | `public virtual async Task<string> GetFromJsonSqlAsync(string fromJsonSql)` | Asynchronous version of GetFromJsonSql† |
+| `public virtual List<dynamic> GetFromDynamicLinq(string where, string orderBy, string select, int? skip, int? take)` | Use Dynamic Linq to query the database |
+| `public virtual async Task<List<dynamic>> GetFromDynamicLinqAsync(string where, string orderBy, string select, int? skip, int? take)` | Asynchronous version of GetFromDynamicLinq |
+| `public virtual List<dynamic> GetFromStoredProcedure(string spName, IEnumerable<KeyValuePair<string,string>> parms)` | Call a stored procedure with parameters |
+| `public virtual async Task<List<dynamic>> GetFromStoredProcedureAsync(string spName, IEnumerable<KeyValuePair<string,string>> parms)` | Asynchronous version of GetFromStoredProcedure |
+| `public virtual string GetJsonColumnFromStoredProcedure(string spName, IEnumerable<KeyValuePair<string,string>> parms)` | Call a stored procedure that returns a JSON string |
+| `public virtual async Task<string> GetJsonColumnFromStoredProcedureAsync(string spName, IEnumerable<KeyValuePair<string,string>> parms)` | Asynchronous version of GetJsonColumnFromStoredProcedure |
 
 † The implementation of these methods work with SQL Server only.  The developer is free to replace the implementation with something that works with another relational database (e.g., using Oracle json_array or json_object functions).
  
