@@ -1,0 +1,39 @@
+EDennis.AspNetCore.Base provides a WriteableController base class and a ReadonlyController base class.  The WriteableController class is designed to be used with a WriteableRepo (non-temporal version) _where the underlying entity has a simple integer ID_.  The ReadonlyController class is designed to be used with a ReadonlyRepo (non-temporal version), which utilizes a relational database.  This page summarizes the endpoints available for each base controller.
+
+# WriteableController
+WriteableController provides base CRUD endpoints, as well as Swagger-friendly endpoints for querying via OData expressions, Dynamic Linq expressions, and DevExtreme.AspNet.Data.DataSourceLoader.
+
+## Type Parameters
+WriteableController has two type parameters:
+
+| Type Parameter | Constraints |
+| --- | --- |
+| `TEntity` | TEntity is a class with a default constructor and implements both IHasSysUser and IHasIntegerId |
+| `TContext` | TContext extends Microsoft.EntityFrameworkCore.DbContext |
+
+## Constructor
+The WriteableController constructor accepts one argument:
+* WriteableRepo<TEntity, TContext> -- any valid WriteableRepo subclass
+
+```C#
+public WriteableRepo(WriteableRepo<TEntity, TContext> repo)
+```
+
+## Endpoints
+WriteableController exposes several endpoints.
+
+| Endpoint | Action Parameters | Description |
+| --- | --- | --- |
+| /odata | `select, orderBy, filter, expand, skip (int?), top (int?)` | Query by OData |
+| /devextreme | `select, sort, filter, skip (int?), take (int?)`, totalSummary, group, groupSummary | Query by DevExtreme |
+| /linq | `select, orderBy, where, skip (int?), take (int?)` | Query by OData |
+| /linq/async | _(same as /linq)_ | Asynchronous version of /linq |
+| /get/{id} | `id (int)` | Query by integer primary key |
+| /get/async/{id} | _(same as /get/{id})_ | Asynchronous version of /get/{id} |
+| /post | _(none)_ | Post a new object -- requires JSON body |
+| /post/async | _(none)_ | Asynchronous version of /post |
+| /put/{id} | `id (int)` | Modify by integer primary key -- requires JSON body |
+| /put/async/{id} | _(same as /put/{id})_ | Asynchronous version of /put/{id} |
+| /delete/{id} | `id (int)` | Delete by integer primary key |
+| /delete/async/{id} | _(same as /delete/{id})_ | Asynchronous version of /delete/{id} |
+
