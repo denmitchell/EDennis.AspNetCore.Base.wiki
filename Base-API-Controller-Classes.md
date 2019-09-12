@@ -72,3 +72,18 @@ ReadonlyController exposes several endpoints.
 | /json/async | _(same as /json/async)_ | Asynchronous version of /json/async |
 
 \*The stored procedure must be configured to return JSON as a single varchar column called "Json"
+
+# Expression Examples
+Several of the endpoints above have individual query parameters that involve expressions with a specialized syntax.  There are some online resources for learning how to construct these expressions.  In addition, some of the .sql files in the EDennis.Samples.Colors2Api.Tests project have example expressions.
+
+## OData Expressions Help
+* [https://www.odata.org/documentation/odata-version-2-0/uri-conventions/](https://www.odata.org/documentation/odata-version-2-0/uri-conventions/)
+* [https://www.odata.org/getting-started/basic-tutorial/](https://www.odata.org/getting-started/basic-tutorial/)
+* [http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part2-url-conventions.html](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part2-url-conventions.html)
+
+## Dynamic Linq Expressions Help
+* [https://github.com/StefH/System.Linq.Dynamic.Core](https://github.com/StefH/System.Linq.Dynamic.Core)
+* [https://github.com/StefH/System.Linq.Dynamic.Core/wiki/Dynamic-Expressions#expression-language](https://github.com/StefH/System.Linq.Dynamic.Core/wiki/Dynamic-Expressions#expression-language)
+
+## DevExtreme Expressions Help
+* [https://js.devexpress.com/Documentation/ApiReference/Data_Layer/CustomStore/LoadOptions/](https://js.devexpress.com/Documentation/ApiReference/Data_Layer/CustomStore/LoadOptions/)
