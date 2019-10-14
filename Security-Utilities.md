@@ -4,9 +4,10 @@ EDennis.AspNetCore.Base provides some utility classes for making security config
 # {Application}.{Controller}.{Action} Default Policies
 
 With ASP.NET, the developer has freedom to choose how authorization policies are defined and named.  In some cases, business needs might drive the development of sophisticated policies.  As a default, however, the develop might find it convenient to have some default authorization policies.  EDennis.AspNetCore.Base provides methods for generating a set of default policies that cover each action in all controllers in the application model.  The naming convention for the default policies is:
-```
-                                 {Application}.{Controller}.{Action}
-```
+
+
+![DefaultPolicies Image](https://github.com/denmitchell/EDennis.AspNetCore.Base/blob/master/DefaultPolicies.png)
+
 
 ## Automatic Generation of [Authorize(Policy="{Application}.{Controller}.{Action}")] for All Controller Actions
 
