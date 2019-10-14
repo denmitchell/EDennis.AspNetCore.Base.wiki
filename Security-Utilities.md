@@ -52,26 +52,26 @@ Default policies are checked by a custom ```ClaimPatternAuthorizationHandler```,
 
 | # | Sample Default Policy |
 | --- | --- |
-| 1 | EDennis.Samples.DefaultPoliciesApi.Person.Index | 
-| 2 | EDennis.Samples.DefaultPoliciesApi.Person.Details |
-| 3 | EDennis.Samples.DefaultPoliciesApi.Person.Create |
-| 4 | EDennis.Samples.DefaultPoliciesApi.Person.Edit |
-| 5 | EDennis.Samples.DefaultPoliciesApi.Person.Delete |
-| 6 | EDennis.Samples.DefaultPoliciesApi.Position.Index |
-| 7 | EDennis.Samples.DefaultPoliciesApi.Position.Details |
-| 8 | EDennis.Samples.DefaultPoliciesApi.Position.Create |
-| 9 | EDennis.Samples.DefaultPoliciesApi.Position.Edit |
-| 10 | EDennis.Samples.DefaultPoliciesApi.Position.Delete |
+| 1 | MyApp.Person.Index | 
+| 2 | MyApp.Person.Details |
+| 3 | MyApp.Person.Create |
+| 4 | MyApp.Person.Edit |
+| 5 | MyApp.Person.Delete |
+| 6 | MyApp.Position.Index |
+| 7 | MyApp.Position.Details |
+| 8 | MyApp.Position.Create |
+| 9 | MyApp.Position.Edit |
+| 10 | MyApp.Position.Delete |
 
 | Scope Claim (Pattern) | Policies Matched |
 | --- | --- |
-| EDennis.Samples.DefaultPoliciesApi.* | (all of the above policies) |
-| EDennis.Samples.DefaultPoliciesApi.Person.* | policies 1-5 |
-| EDennis.Samples.DefaultPoliciesApi.Position.* | policies 6-10 |
-| EDennis.Samples.DefaultPoliciesApi.Person.Index,EDennis.Samples.DefaultPoliciesApi.Person.Details | policies 1 and 2 |
-| EDennis.Samples.DefaultPoliciesApi.\*Create\* | policies 3 and 8 |
-| -EDennis.Samples.DefaultPoliciesApi.\*Delete\* | all policies, except 5 and 10 |
-| -EDennis.Samples.DefaultPoliciesApi.\*Create\*,-EDennis.Samples.DefaultPoliciesApi.\*Delete\* | all policies, except 3, 5, 8 and 10 |
+| MyApp.* | (all of the above policies) |
+| MyApp.Person.* | policies 1-5 |
+| MyApp.Position.* | policies 6-10 |
+| MyApp.Person.Index,MyApp.Person.Details | policies 1 and 2 |
+| MyApp.\*Create\* | policies 3 and 8 |
+| -MyApp.\*Delete\* | all policies, except 5 and 10 |
+| -MyApp.\*Create\*,-MyApp.\*Delete\* | all policies, except 3, 5, 8 and 10 |
 
 ## Important Notes
 
