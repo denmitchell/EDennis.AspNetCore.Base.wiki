@@ -72,6 +72,7 @@ Default policies are checked by a custom ```ClaimPatternAuthorizationHandler```,
 | MyApp.\*Create\* | policies 3 and 8 |
 | -MyApp.\*Delete\* | all policies, except 5 and 10 |
 | -MyApp.\*Create\*,-MyApp.\*Delete\* | all policies, except 3, 5, 8 and 10 |
+| -MyApp.Person.*,MyApp.Person.Index | policies 1 and 6-10 |
 
 ## Important Notes
 
